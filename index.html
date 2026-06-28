@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terre de Mistral — Magazine</title>
+  <meta name="description" content="Terre de Mistral — Domaine viticole, restaurant, bar à tapas et œnotourisme en Provence." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     NAV
+════════════════════════════════════════════════════ -->
+<button id="nav-prev" aria-label="Page précédente">&#8592;</button>
+<button id="nav-next" aria-label="Page suivante">&#8594;</button>
+
+<nav id="dot-rail" aria-label="Navigation pages">
+  <span class="dot active"  data-page="0" title="Couverture"></span>
+  <span class="dot"         data-page="1" title="Genèse"></span>
+  <span class="dot"         data-page="2" title="Le Domaine"></span>
+  <span class="dot"         data-page="3" title="Restaurant"></span>
+  <span class="dot"         data-page="4" title="Bar à Tapas"></span>
+  <span class="dot"         data-page="5" title="Œnotourisme"></span>
+  <span class="dot"         data-page="6" title="Événements"></span>
+  <span class="dot"         data-page="7" title="Le Moulin"></span>
+  <span class="dot"         data-page="8" title="Contact"></span>
+</nav>
+
+<div id="page-counter" aria-live="polite">01 / 09</div>
+<p id="drag-hint">Glissez ou utilisez les touches ← →</p>
+
+<!-- ═══════════════════════════════════════════════════
+     STAGE
+════════════════════════════════════════════════════ -->
+<main id="stage" role="main">
+
+  <!-- ── PAGE 1 · COVER ──────────────────────────── -->
+  <article class="page page-cover" id="page-0" aria-label="Couverture">
+    <div class="cover-bg" role="img" aria-label="Vignes en Provence"></div>
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <p class="cover-masthead">Domaine Viticole &amp; Art de Vivre</p>
+      <h1 class="cover-logo">
+        Terre<br>de
+        <em>Mistral</em>
+      </h1>
+      <p class="cover-tagline">Où le vent façonne le terroir et l'âme des vins</p>
+      <div class="cover-divider"></div>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:6px;">
+        <li style="font-family:'Cormorant Garamond',serif; font-size:13px; color:rgba(255,255,255,0.65); font-style:italic;">
+          · Vins &amp; Domaine Viticole
+        </li>
+        <li style="font-family:'Cormorant Garamond',serif; font-size:13px; color:rgba(255,255,255,0.65); font-style:italic;">
+          · Restaurant Ferme Auberge
+        </li>
+        <li style="font-family:'Cormorant Garamond',serif; font-size:13px; color:rgba(255,255,255,0.65); font-style:italic;">
+          · Bar à Tapas &amp; Œnotourisme
+        </li>
+        <li style="font-family:'Cormorant Garamond',serif; font-size:13px; color:rgba(255,255,255,0.65); font-style:italic;">
+          · Moulin à Huile d'Olive
+        </li>
+      </ul>
+      <p class="cover-issue" style="margin-top: auto;">Provence · Édition Prestige</p>
+    </div>
+    <div class="cover-badge">
+      <span>Millésime<br>d'Exception</span>
+    </div>
+  </article>
+
+  <!-- ── PAGE 2 · GENÈSE ─────────────────────────── -->
+  <article class="page page-spread" id="page-1" aria-label="Genèse">
+    <div class="spread-photo">
+      <img
+        src="https://images.unsplash.com/photo-1504279807002-09854ccc9b6c?w=800&q=80"
+        alt="Vieille pierre de Provence"
+        loading="lazy"
+      />
+      <div class="spread-photo-overlay"></div>
+      <p class="spread-photo-label">Provence · Héritage</p>
+    </div>
+    <div class="spread-content">
+      <p class="page-number-tag">02 · Genèse</p>
+      <p class="section-eyebrow">Notre Histoire</p>
+      <h2 class="section-title">Une <em>Passion</em><br>Familiale</h2>
+      <p class="section-subtitle">Quatre générations enracinées dans le terroir provençal</p>
+      <div class="gold-rule"></div>
+      <div class="body-text">
+        <p>
+          Tout commence avec un sol de pierres calcaires, un vent têtu et une famille
+          qui refuse de plier. Le domaine Terre de Mistral naît de cette obstination
+          douce, celle de vignerons qui ont choisi de faire du vent leur allié plutôt
+          que leur ennemi.
+        </p>
+        <div class="pull-quote">
+          « Le mistral nettoie le ciel et durcit les baies — il signe nos vins
+          comme un vigneron invisible. »
+        </div>
+        <p>
+          Aujourd'hui, le domaine s'étend sur des parcelles soigneusement sélectionnées,
+          où chaque cépage raconte une histoire propre : grenache solaire, syrah
+          épicée, mourvèdre minéral. La cave perpétue des gestes centenaires tout en
+          embrassant les innovations de la viticulture raisonnée.
+        </p>
+      </div>
+      <ul class="detail-list">
+        <li>Fondé au cœur de la Provence</li>
+        <li>Viticulture raisonnée &amp; biodiversité</li>
+        <li>Certification Haute Valeur Environnementale</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ── PAGE 3 · DOMAINE VITICOLE ──────────────── -->
+  <article class="page page-editorial" id="page-2" aria-label="Le Domaine Viticole">
+    <div class="editorial-bg" style="background-image:url('https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=1400&q=85');" role="img" aria-label="Vignes au coucher du soleil"></div>
+    <div class="editorial-overlay"></div>
+    <div class="editorial-content">
+      <p class="section-eyebrow">Le Domaine Viticole</p>
+      <h2 class="section-title" style="font-size:clamp(26px,3.5vw,40px);">
+        Vignes d'Exception,<br><em>Vins de Caractère</em>
+      </h2>
+      <p class="section-subtitle">Grenache · Syrah · Mourvèdre · Cinsault · Vermentino</p>
+      <div class="gold-rule"></div>
+      <div class="body-text" style="max-width:520px;">
+        <p>
+          Nos parcelles occupent des terroirs d'argilo-calcaires et de garrigue,
+          exposées plein sud pour capter chaque heure de lumière méditerranéenne.
+          Les vendanges, menées à la main, garantissent une sélection minutieuse
+          baie par baie. Vinification en cuve béton et élevage en foudres de chêne
+          donnent naissance à des cuvées qui expriment la plénitude du Midi.
+        </p>
+        <div class="pull-quote">
+          Rosés de gastronomie, rouges de garde, blancs aromatiques —
+          chaque bouteille est un portrait du vent et du soleil.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PAGE 4 · RESTAURANT FERME AUBERGE ──────── -->
+  <article class="page page-spread" id="page-3" aria-label="Restaurant Ferme Auberge">
+    <div class="spread-photo">
+      <img
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+        alt="Table dressée en terrasse provençale"
+        loading="lazy"
+      />
+      <div class="spread-photo-overlay"></div>
+      <p class="spread-photo-label">Gastronomie · Terroir</p>
+    </div>
+    <div class="spread-content">
+      <p class="page-number-tag">04 · Table</p>
+      <p class="section-eyebrow">Restaurant Ferme Auberge</p>
+      <h2 class="section-title">La Table<br>du <em>Domaine</em></h2>
+      <p class="section-subtitle">Cuisine provençale authentique, produits du jardin</p>
+      <div class="gold-rule"></div>
+      <div class="body-text">
+        <p>
+          Dans notre ferme auberge, la cuisine n'est pas un spectacle mais une
+          conversation entre le jardinier, le vigneron et le cuisinier. Les légumes
+          poussent à quelques pas de la terrasse, les herbes parfument l'air avant
+          de garnir l'assiette.
+        </p>
+        <div class="pull-quote">
+          « Manger ici, c'est goûter le paysage. »
+        </div>
+        <p>
+          Menus du marché servis en salle ou en terrasse ombragée de platanes,
+          accords mets-vins du domaine inclus dans les formules déjeuner.
+        </p>
+      </div>
+      <ul class="detail-list">
+        <li>Déjeuner du mardi au dimanche</li>
+        <li>Menus groupes sur réservation</li>
+        <li>Produits de saison, circuit court</li>
+        <li>Cave à vins du domaine</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ── PAGE 5 · BAR À TAPAS ────────────────────── -->
+  <article class="page page-spread" id="page-4" aria-label="Bar à Tapas">
+    <div class="spread-photo">
+      <img
+        src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80"
+        alt="Planches de tapas et verres de rosé"
+        loading="lazy"
+      />
+      <div class="spread-photo-overlay"></div>
+      <p class="spread-photo-label">Bar · Convivialité</p>
+    </div>
+    <div class="spread-content">
+      <p class="page-number-tag">05 · Bar</p>
+      <p class="section-eyebrow">Bar à Tapas</p>
+      <h2 class="section-title"><em>L'Heure</em><br>du Rosé</h2>
+      <p class="section-subtitle">Petites assiettes, grands vins, esprit du Sud</p>
+      <div class="gold-rule"></div>
+      <div class="body-text">
+        <p>
+          Quand le soleil penche sur les collines, le Bar à Tapas s'éveille. Olivades
+          marinées, tapenade maison, fromages affinés et charcuteries artisanales
+          composent des planches à partager autour d'un verre de notre rosé frais.
+        </p>
+        <p>
+          L'ambiance y est décontractée, la musique douce, la lumière dorée. Une
+          invitation à ralentir, à savourer, à simplement être — à la manière
+          provençale.
+        </p>
+      </div>
+      <ul class="detail-list">
+        <li>Ouvert tous les jours dès 11 h</li>
+        <li>Vins au verre ou à la bouteille</li>
+        <li>Planches à partager &amp; petite restauration</li>
+        <li>Terrasse panoramique</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ── PAGE 6 · ŒNOTOURISME ────────────────────── -->
+  <article class="page page-light" id="page-5" aria-label="Œnotourisme et Activités">
+    <div class="light-content">
+      <p class="page-number-tag">06 · Découvertes</p>
+      <p class="section-eyebrow">Œnotourisme &amp; Activités</p>
+      <h2 class="section-title">Vivre le <em>Domaine</em></h2>
+      <p class="section-subtitle" style="margin-bottom:6px;">Immersions sensorielles au cœur du vignoble provençal</p>
+      <div class="gold-rule"></div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="card-icon">🍇</span>
+          <h4>Visites Guidées</h4>
+          <p>Parcourez les vignes avec notre œnologue, découvrez les secrets du terroir et de la vinification.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-icon">🥂</span>
+          <h4>Dégustations</h4>
+          <p>Séances de dégustation commentées — rosés, rouges de garde et blancs aromatiques de notre cave.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-icon">🌿</span>
+          <h4>Ateliers Terroir</h4>
+          <p>Initiation à la taille, aux vendanges ou à la fabrication de l'huile d'olive selon les saisons.</p>
+        </div>
+        <div class="feature-card">
+          <span class="card-icon">🚴</span>
+          <h4>Balades &amp; Randonnées</h4>
+          <p>Vélos électriques disponibles pour explorer le vignoble et la garrigue environnante.</p>
+        </div>
+      </div>
+      <div class="body-text" style="margin-top:16px; font-size:13px; color:#7a6e62;">
+        Réservation recommandée · Groupes &amp; individuels bienvenus
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PAGE 7 · ÉVÉNEMENTS ─────────────────────── -->
+  <article class="page page-editorial" id="page-6" aria-label="Événements et Séminaires">
+    <div class="editorial-bg" style="background-image:url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1400&q=85');" role="img" aria-label="Événement sous les étoiles provençales"></div>
+    <div class="editorial-overlay"></div>
+    <div class="editorial-content">
+      <p class="section-eyebrow">Événements &amp; Séminaires</p>
+      <h2 class="section-title" style="font-size:clamp(24px,3vw,38px);">
+        Votre Moment<br><em>Exceptionnel</em>
+      </h2>
+      <p class="section-subtitle">Mariages · Séminaires d'entreprise · Privatisations</p>
+      <div class="gold-rule"></div>
+      <div class="body-text" style="max-width:500px;">
+        <p>
+          Le domaine se transforme en théâtre de vos événements les plus précieux.
+          Salles de caractère en pierre apparente, terrasses fleuries, jardins
+          secrets — chaque espace respire l'authenticité provençale.
+        </p>
+        <div class="pull-quote">
+          Capacité jusqu'à 200 convives · Hébergement partenaire · Traiteur sur place
+        </div>
+        <p>
+          Notre équipe événementielle compose avec vous un programme sur mesure :
+          cérémonie en plein air, cocktail dînatoire à la cave, séminaire de
+          cohésion entre les rangs de vigne.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── PAGE 8 · MOULIN & HUILES ────────────────── -->
+  <article class="page page-spread" id="page-7" aria-label="Le Moulin et Nos Huiles">
+    <div class="spread-photo">
+      <img
+        src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&q=80"
+        alt="Huile d'olive extra vierge dorée"
+        loading="lazy"
+      />
+      <div class="spread-photo-overlay"></div>
+      <p class="spread-photo-label">Moulin · Olives · Huile</p>
+    </div>
+    <div class="spread-content">
+      <p class="page-number-tag">08 · Moulin</p>
+      <p class="section-eyebrow">Le Moulin &amp; Nos Huiles</p>
+      <h2 class="section-title">L'Or<br><em>Vert</em></h2>
+      <p class="section-subtitle">Huile d'olive extra vierge de première pression à froid</p>
+      <div class="gold-rule"></div>
+      <div class="body-text">
+        <p>
+          Le moulin à huile du domaine est l'un des rares encore en activité dans la
+          région. Chaque automne, les oliveraies centenaires livrent leurs fruits que
+          nos meules de pierre transforment en une huile d'un vert lumineux, au
+          goût herbacé et poivré caractéristique de la Haute-Provence.
+        </p>
+        <div class="pull-quote">
+          « Une huile qui sent le vent, la pierre et le soleil — c'est tout
+          Terre de Mistral dans une bouteille. »
+        </div>
+        <p>
+          Disponible à la boutique du domaine et en livraison, notre huile est
+          régulièrement primée dans les concours internationaux.
+        </p>
+      </div>
+      <ul class="detail-list">
+        <li>Aglandau, Salonenque, Picholine</li>
+        <li>Première pression à froid</li>
+        <li>Médaille d'or — Concours Général Agricole</li>
+        <li>Vente à la boutique et en ligne</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ── PAGE 9 · CONTACT ─────────────────────────── -->
+  <article class="page page-light" id="page-8" aria-label="Contact et Réservation">
+    <div class="light-content">
+      <p class="page-number-tag">09 · Contact</p>
+      <p class="section-eyebrow">Contact &amp; Réservation</p>
+      <h2 class="section-title">Venez Nous<br><em>Rendre Visite</em></h2>
+      <p class="section-subtitle" style="margin-bottom:6px;">Le domaine vous accueille toute l'année</p>
+      <div class="gold-rule"></div>
+      <div class="contact-grid">
+        <div class="contact-block">
+          <h4>Adresse</h4>
+          <p>
+            Terre de Mistral<br>
+            Route des Vignes<br>
+            Provence, France
+          </p>
+        </div>
+        <div class="contact-block">
+          <h4>Horaires</h4>
+          <p>
+            Cave &amp; Boutique<br>
+            Lun – Sam · 9 h – 18 h<br>
+            Dim · 10 h – 17 h
+          </p>
+        </div>
+        <div class="contact-block">
+          <h4>Réservations</h4>
+          <p>
+            Restaurant · Bar · Visites<br>
+            Événements · Séminaires<br>
+            <a href="https://www.terre-de-mistral.com" target="_blank" rel="noopener">
+              terre-de-mistral.com
+            </a>
+          </p>
+        </div>
+        <div class="contact-block">
+          <h4>Suivez-nous</h4>
+          <p>
+            Instagram · Facebook<br>
+            Newsletter mensuelle<br>
+            Actualités du domaine
+          </p>
+        </div>
+      </div>
+      <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(201,168,76,0.2); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <p style="font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--ink);">Terre de <em style="font-style:italic; color:var(--wine);">Mistral</em></p>
+          <p style="font-family:'Cormorant Garamond',serif; font-size:12px; color:#9a8f83; margin-top:2px;">Domaine Viticole &amp; Art de Vivre · Provence</p>
+        </div>
+        <a class="cta-button" href="https://www.terre-de-mistral.com" target="_blank" rel="noopener">
+          Réserver
+        </a>
+      </div>
+    </div>
+  </article>
+
+</main><!-- #stage -->
+
+<script src="app.js"></script>
+</body>
+</html>
