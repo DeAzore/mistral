@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Œnotourisme &amp; Activités — Terre de Mistral, Rousset</title>
+  <meta name="description" content="Dégustations, visites de caves, randonnées vigneronnes et ateliers œnologiques au Domaine Terre de Mistral à Rousset, en Provence.">
+  <meta property="og:title" content="Œnotourisme &amp; Activités — Terre de Mistral">
+  <meta property="og:description" content="Immergez-vous dans l'univers du vin en Provence : visites, dégustations, ateliers et randonnées au cœur du Domaine Terre de Mistral.">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4d9ef44f98450c2adbc6_14.avif">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF8; --bg-alt:#F2ECE4; --bg-dark:#1E1A17; --white:#FFFFFF; --text:#1C1C1C; --text-mid:#4A4A4A; --text-muted:#7A7A7A; --magenta:#C8175E; --magenta-dk:#9E1149; --border:#E2D9CE; --font-head:'Cormorant Garamond',Georgia,serif; --font-body:'Montserrat',sans-serif; --ease:cubic-bezier(0.25,0.1,0.25,1); --ease-out:cubic-bezier(0.0,0.0,0.2,1); }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; overflow-x:hidden; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+
+    #loader { position:fixed; inset:0; z-index:9999; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.7s,visibility 0.7s; }
+    #loader.done { opacity:0; visibility:hidden; }
+    .loader-emblem { width:72px; height:72px; animation:loaderSpin 2s linear infinite; }
+    .loader-line { margin-top:24px; width:0; height:1px; background:var(--magenta); animation:loaderLine 1.6s var(--ease-out) 0.4s forwards; }
+    @keyframes loaderSpin { to { transform:rotate(360deg); } }
+    @keyframes loaderLine { to { width:80px; } }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; transition:background 0.4s,box-shadow 0.4s,padding 0.4s; }
+    nav.scrolled { background:rgba(250,250,248,0.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--border); padding:14px 48px; }
+    .nav-logo { display:flex; align-items:center; gap:12px; }
+    .nav-logo img.emblem { width:40px; height:40px; }
+    .nav-logo img.wordmark { height:24px; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); transition:color 0.2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--magenta); transform:scaleX(0); transition:transform 0.25s; }
+    .nav-links a:hover,.nav-links a.active { color:var(--magenta); }
+    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
+    .nav-reserve { display:inline-flex; align-items:center; padding:10px 22px; border:1.5px solid var(--magenta); color:var(--magenta); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.25s,color 0.25s; }
+    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
+    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.7); color:#fff; }
+    .nav-hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; background:none; border:none; padding:4px; }
+    .nav-hamburger span { display:block; width:24px; height:1.5px; background:var(--text); }
+    nav.hero-mode .nav-hamburger span { background:#fff; }
+
+    .page-hero { position:relative; height:58vh; min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.55)); }
+    .page-hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:0 24px; animation:heroFadeIn 1.2s var(--ease) 0.4s both; }
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    .page-hero-eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:14px; }
+    .page-hero-title { font-family:var(--font-head); font-size:clamp(38px,5vw,68px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:20px; }
+    .breadcrumb { display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; letter-spacing:0.1em; color:rgba(255,255,255,0.6); }
+    .breadcrumb a { color:rgba(255,255,255,0.6); transition:color 0.2s; }
+    .breadcrumb a:hover { color:#fff; }
+
+    .section { padding:96px 0; }
+    .section-alt { background:var(--bg-alt); }
+    .container { max-width:1200px; margin:0 auto; padding:0 48px; }
+    .eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--magenta); margin-bottom:14px; }
+    h2.section-title { font-family:var(--font-head); font-size:clamp(34px,4vw,56px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:24px; }
+    .section-body { font-size:15px; line-height:1.75; color:var(--text-mid); max-width:520px; }
+    .divider { width:40px; height:1px; background:var(--magenta); margin:20px 0 28px; }
+    .btn-primary { display:inline-block; padding:14px 40px; background:var(--magenta); color:var(--white); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.2s; }
+    .btn-primary:hover { background:var(--magenta-dk); }
+    .btn-outline { display:inline-block; padding:13px 36px; border:1.5px solid var(--magenta); color:var(--magenta); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.25s,color 0.25s; }
+    .btn-outline:hover { background:var(--magenta); color:var(--white); }
+
+    /* Intro / distinction */
+    .prix-nat { display:inline-flex; align-items:center; gap:12px; margin-top:32px; padding:16px 24px; background:var(--bg-alt); border-left:3px solid var(--magenta); }
+    .prix-nat p { font-size:13px; color:var(--text-mid); }
+    .prix-nat strong { color:var(--text); }
+
+    /* Activities cards */
+    .activities-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+    .activity-card { background:var(--white); display:flex; gap:0; overflow:hidden; }
+    .activity-card.featured { grid-column:span 2; }
+    .activity-num { width:64px; flex-shrink:0; background:var(--magenta); display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-size:48px; font-weight:300; font-style:italic; color:rgba(255,255,255,0.25); }
+    .activity-body { padding:40px 36px; flex:1; }
+    .activity-tag { font-size:9px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--magenta); margin-bottom:10px; }
+    .activity-name { font-family:var(--font-head); font-size:28px; font-weight:400; font-style:italic; margin-bottom:10px; line-height:1.2; }
+    .activity-desc { font-size:13px; color:var(--text-mid); line-height:1.7; margin-bottom:20px; }
+    .activity-details { display:flex; gap:20px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--border); }
+    .activity-detail-item { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-muted); }
+    .activity-detail-item svg { width:14px; height:14px; stroke:var(--magenta); fill:none; stroke-width:1.2; flex-shrink:0; }
+    .activity-price { font-size:20px; font-family:var(--font-head); font-weight:300; color:var(--magenta); }
+    .activity-price span { font-size:12px; font-family:var(--font-body); color:var(--text-muted); font-weight:400; }
+
+    /* Info group section */
+    .info-cols { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+    .info-col h3 { font-family:var(--font-head); font-size:28px; font-weight:400; font-style:italic; margin-bottom:20px; }
+    .info-item { display:flex; gap:12px; margin-bottom:16px; }
+    .info-dot { width:6px; height:6px; border-radius:50%; background:var(--magenta); flex-shrink:0; margin-top:8px; }
+    .info-text { font-size:14px; color:var(--text-mid); line-height:1.7; }
+
+    /* Awards */
+    .awards-row { display:flex; align-items:center; justify-content:center; gap:56px; flex-wrap:wrap; padding:56px 0; }
+    .award-logo { height:52px; filter:grayscale(1); opacity:0.5; transition:opacity 0.2s,filter 0.2s; }
+    .award-logo:hover { opacity:1; filter:grayscale(0); }
+
+    /* Seminaires */
+    .seminaire-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+    .seminaire-card { background:var(--bg-dark); padding:48px 40px; color:#fff; }
+    .seminaire-card .eyebrow { color:rgba(255,255,255,0.5); }
+    .seminaire-card h3 { font-family:var(--font-head); font-size:clamp(24px,3vw,36px); font-weight:300; font-style:italic; margin-bottom:16px; color:#fff; }
+    .seminaire-card p { font-size:14px; color:rgba(255,255,255,0.65); line-height:1.75; }
+    .seminaire-card ul { margin-top:20px; list-style:none; }
+    .seminaire-card ul li { font-size:13px; color:rgba(255,255,255,0.6); padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; gap:10px; }
+    .seminaire-card ul li::before { content:''; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--magenta); flex-shrink:0; }
+
+    /* CTA banner */
+    .cta-banner { background:var(--magenta); padding:80px 0; text-align:center; }
+    .cta-banner .eyebrow { color:rgba(255,255,255,0.7); }
+    .cta-banner h2 { font-family:var(--font-head); font-size:clamp(30px,4vw,50px); font-weight:300; font-style:italic; color:#fff; margin-bottom:16px; }
+    .cta-banner p { font-size:15px; color:rgba(255,255,255,0.8); max-width:500px; margin:0 auto 32px; }
+    .btn-white { display:inline-block; padding:14px 40px; border:1.5px solid rgba(255,255,255,0.7); color:#fff; font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; transition:background 0.25s; }
+    .btn-white:hover { background:rgba(255,255,255,0.15); }
+
+    footer { background:var(--bg-dark); color:rgba(255,255,255,0.5); padding:48px 0 32px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:24px; }
+    .footer-logo { display:flex; align-items:center; gap:12px; }
+    .footer-logo img.emblem { width:36px; height:36px; filter:brightness(0) invert(1); opacity:0.6; }
+    .footer-logo img.wordmark { height:18px; filter:brightness(0) invert(1); opacity:0.5; }
+    .footer-socials { display:flex; gap:20px; }
+    .footer-socials a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-socials a:hover { opacity:1; }
+    .footer-socials img { width:20px; height:20px; filter:brightness(0) invert(1); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:11px; letter-spacing:0.06em; }
+    .footer-links { display:flex; gap:24px; font-size:11px; }
+    .footer-links a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-links a:hover { opacity:1; }
+
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-left { opacity:0; transform:translateX(-36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-right { opacity:0; transform:translateX(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal.active,.reveal-left.active,.reveal-right.active { opacity:1; transform:none; }
+    .delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+    .mobile-nav-overlay { position:fixed; inset:0; z-index:200; background:rgba(250,250,248,0.97); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; opacity:0; visibility:hidden; transition:opacity 0.3s,visibility 0.3s; }
+    .mobile-nav-overlay.open { opacity:1; visibility:visible; }
+    .mobile-nav-overlay a { font-family:var(--font-head); font-size:28px; font-weight:300; font-style:italic; color:var(--text); transition:color 0.2s; }
+    .mobile-nav-overlay a:hover { color:var(--magenta); }
+    .mobile-nav-close { position:absolute; top:24px; right:24px; background:none; border:none; cursor:pointer; font-size:28px; color:var(--text); }
+
+    @media (max-width:1024px) {
+      .nav-links { display:none; }
+      .nav-hamburger { display:flex; }
+      nav { padding:20px 24px; }
+      nav.scrolled { padding:14px 24px; }
+      .container { padding:0 24px; }
+      .activities-grid { grid-template-columns:1fr; }
+      .activity-card.featured { grid-column:span 1; }
+      .info-cols { grid-template-columns:1fr; gap:48px; }
+      .seminaire-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .section { padding:64px 0; }
+      .page-hero { height:52vh; min-height:360px; }
+      .activity-num { width:44px; font-size:32px; }
+      .activity-body { padding:28px 20px; }
+      .footer-inner { flex-direction:column; gap:24px; text-align:center; }
+      .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
+      .footer-links { flex-wrap:wrap; justify-content:center; gap:12px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <img class="loader-emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+    <div class="loader-line"></div>
+  </div>
+
+  <div class="mobile-nav-overlay" id="mobileNav">
+    <button class="mobile-nav-close" onclick="closeMobileNav()">&#x2715;</button>
+    <a href="index.html" onclick="closeMobileNav()">Accueil</a>
+    <a href="le-domaine-viticole.html" onclick="closeMobileNav()">Le Domaine</a>
+    <a href="restaurant.html" onclick="closeMobileNav()">Restaurant</a>
+    <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à tapas</a>
+    <a href="oenotourisme.html" onclick="closeMobileNav()">Activités</a>
+    <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
+    <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
+    <a href="contact-reservation.html" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <nav id="mainNav" class="hero-mode">
+    <a href="index.html" class="nav-logo">
+      <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="Terre de Mistral">
+      <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+    </a>
+    <ul class="nav-links">
+      <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="bar-a-tapas.html">Bar à tapas</a></li>
+      <li><a href="oenotourisme.html" class="active">Activités</a></li>
+      <li><a href="evenements.html">Événements</a></li>
+      <li><a href="le-moulin.html">Moulin</a></li>
+    </ul>
+    <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
+    <button class="nav-hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="page-hero">
+    <img class="page-hero-bg" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4d9ef44f98450c2adbc6_14.avif" alt="Activités œnotouristiques Terre de Mistral">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-hero-eyebrow">Visite, dégustation &amp; ateliers</p>
+      <h1 class="page-hero-title">Œnotourisme<br>&amp; activités</h1>
+      <nav class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Activités</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto; text-align:center;" class="reveal">
+        <p class="eyebrow">Notre mission</p>
+        <h2 class="section-title">Ouvrir les portes du domaine</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p class="section-body" style="max-width:100%; text-align:center;">Depuis la création du domaine, nous avons la volonté d'accueillir des visiteurs. Nous ouvrons nos portes avec plaisir à un public d'individuels et de groupes — pour partager notre passion de la vigne, du vin et de l'huile d'olive. Prix National de l'Œnotourisme 2013.</p>
+        <div class="prix-nat reveal delay-1" style="margin:24px auto 0; display:inline-flex;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#C8175E" stroke-width="1.2"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.8l-4.9 2.6.9-5.5L2 7.8l5.6-.8z"/></svg>
+          <p><strong>Prix National de l'Œnotourisme 2013</strong> — Catégorie « Esprit Provençal »</p>
+        </div>
+      </div>
+      <div class="awards-row reveal delay-2">
+        <img class="award-logo" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/689f4b2223115267319c455e_logo-omega-teritoria-orange.png" alt="Omega Teritoria">
+        <img class="award-logo" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/689f4b2293e277d6bffd3ab9_Colle%CC%80ge_culinaire_de_France_logo.png" alt="Collège Culinaire de France">
+        <img class="award-logo" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/689f4b22c8f56def95d9f665_griffe-R-AFMR.png" alt="AFMR">
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities -->
+  <section class="section section-alt" id="activites">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <p class="eyebrow">Nos propositions</p>
+        <h2 class="section-title">Nos activités</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p style="font-size:14px; color:var(--text-muted); max-width:520px; margin:0 auto;">Ouvertes toute l'année aux individuels et aux groupes, sur réservation.</p>
+      </div>
+    </div>
+    <div style="max-width:1400px; margin:0 auto; padding:0 48px;">
+      <div class="activities-grid">
+
+        <!-- Visite découverte -->
+        <div class="activity-card featured reveal delay-1">
+          <div class="activity-num">01</div>
+          <div class="activity-body">
+            <p class="activity-tag">Individuel &amp; Groupe</p>
+            <h3 class="activity-name">Visite découverte<br>du domaine</h3>
+            <p class="activity-desc">Partez à la découverte des vignes, du moulin à huile et du chai de vinification guidé par l'un de nos vignerons passionnés. Une immersion dans le quotidien du domaine, de la vigne à la bouteille, ponctuée d'anecdotes sur l'histoire familiale et la viticulture provençale.</p>
+            <div class="activity-details">
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg> 1h30</span>
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><path d="M7 1.5C4.5 1.5 2.5 3.5 2.5 6c0 3.5 4.5 7 4.5 7s4.5-3.5 4.5-7c0-2.5-2-4.5-4.5-4.5z"/></svg> Vignes, chai, moulin</span>
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><path d="M2 7h10M7 2l5 5-5 5"/></svg> Dégustation incluse</span>
+              <p class="activity-price">15 € <span>/ personne</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vinotarium -->
+        <div class="activity-card reveal delay-1">
+          <div class="activity-num">02</div>
+          <div class="activity-body">
+            <p class="activity-tag">Dégustation guidée</p>
+            <h3 class="activity-name">Vinotarium</h3>
+            <p class="activity-desc">Une dégustation commentée au Vinotarium — l'espace sensoriel du domaine. Apprenez à identifier les arômes, comprendre les appellations et affiner votre palais avec notre guide. Une heure de pur plaisir pour les amateurs et les curieux.</p>
+            <div class="activity-details">
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg> 1h</span>
+              <p class="activity-price">20 € <span>/ personne</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vinotarium Premium -->
+        <div class="activity-card reveal delay-2">
+          <div class="activity-num">03</div>
+          <div class="activity-body">
+            <p class="activity-tag">Dégustation premium</p>
+            <h3 class="activity-name">Vinotarium<br>premium</h3>
+            <p class="activity-desc">Une dégustation approfondie de notre gamme, des cuvées d'entrée de gamme aux grandes cuvées Nadia et Adrien. Accompagnée de fromages et charcuteries artisanaux sélectionnés par notre chef. Une expérience complète et mémorable.</p>
+            <div class="activity-details">
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg> 2h</span>
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><path d="M2 7h10M7 2l5 5-5 5"/></svg> Fromages inclus</span>
+              <p class="activity-price">27,50 € <span>/ personne</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atelier création de vin -->
+        <div class="activity-card reveal delay-1">
+          <div class="activity-num">04</div>
+          <div class="activity-body">
+            <p class="activity-tag">Atelier œnologie</p>
+            <h3 class="activity-name">Atelier création<br>de vin</h3>
+            <p class="activity-desc">L'activité phare du domaine. En 2h30, vous devenez vigneron le temps d'un atelier intensif : assemblage de cépages, ajustement de l'acidité, habillage de la bouteille. Chaque participant repart avec la bouteille de son propre assemblage, avec son étiquette personnalisée.</p>
+            <div class="activity-details">
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg> 2h30</span>
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><path d="M7 1.5C4.5 1.5 2.5 3.5 2.5 6c0 3.5 4.5 7 4.5 7s4.5-3.5 4.5-7c0-2.5-2-4.5-4.5-4.5z"/></svg> Bouteille incluse</span>
+              <p class="activity-price">57,50 € <span>/ personne</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vigne aux insectes -->
+        <div class="activity-card reveal delay-2">
+          <div class="activity-num">05</div>
+          <div class="activity-body">
+            <p class="activity-tag">Nature &amp; biodiversité</p>
+            <h3 class="activity-name">La vigne<br>aux insectes</h3>
+            <p class="activity-desc">Un parcours pédagogique original en plein vignoble pour découvrir la biodiversité qui coexiste avec la vigne. Idéal en famille, cette balade commentée par un guide naturaliste vous sensibilise à l'importance des insectes dans l'équilibre de nos écosystèmes viticoles.</p>
+            <div class="activity-details">
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 1.5"/></svg> 1h30</span>
+              <span class="activity-detail-item"><svg viewBox="0 0 14 14"><path d="M7 1.5C4.5 1.5 2.5 3.5 2.5 6c0 3.5 4.5 7 4.5 7s4.5-3.5 4.5-7c0-2.5-2-4.5-4.5-4.5z"/></svg> Famille &amp; enfants</span>
+              <p class="activity-price">15 € <span>/ personne</span></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Groupes & Séminaires -->
+  <section class="section" id="groupes">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <p class="eyebrow">Professionnels &amp; collectivités</p>
+        <h2 class="section-title">Groupes &amp; séminaires</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="seminaire-grid reveal">
+        <div class="seminaire-card">
+          <p class="eyebrow">Groupes</p>
+          <h3>Pour les entreprises<br>et associations</h3>
+          <p>Toutes nos activités sont déclinables en formule groupe, à partir de 5 personnes. Nous construisons avec vous un programme sur mesure — demi-journée ou journée complète — alliant visites, ateliers et repas au restaurant.</p>
+          <ul>
+            <li>Accueil jusqu'à 60 personnes</li>
+            <li>Devis personnalisé sur demande</li>
+            <li>Programme modulable</li>
+            <li>Combinable avec séminaire</li>
+            <li>Transport possible depuis Aix-en-Provence</li>
+          </ul>
+        </div>
+        <div class="seminaire-card">
+          <p class="eyebrow">Team building</p>
+          <h3>L'atelier<br>en équipe</h3>
+          <p>L'atelier de création de vin est l'activité team building idéale : collaboratif, ludique et mémorable. Chaque équipe assemble son propre vin et repart avec ses bouteilles personnalisées — un souvenir unique et fédérateur.</p>
+          <ul>
+            <li>À partir de 8 personnes</li>
+            <li>Quiz œnologie inclus</li>
+            <li>Bouteille étiquette personnalisée</li>
+            <li>Repas au restaurant possible</li>
+            <li>Animation toute l'année</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info pratique -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="info-cols">
+        <div class="reveal-left">
+          <p class="eyebrow">Réservation</p>
+          <h3>Comment réserver</h3>
+          <div style="width:40px;height:1px;background:var(--magenta);margin:16px 0 24px;"></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text">Réservation obligatoire pour toutes les activités, au moins 48h à l'avance.</p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text">Par téléphone : <a href="tel:+33651384170" style="color:var(--magenta);">06 51 38 41 70</a></p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text">Par email : <a href="mailto:contact@terre-de-mistral.com" style="color:var(--magenta);">contact@terre-de-mistral.com</a></p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text">Via notre formulaire de contact en ligne.</p></div>
+          <a href="contact-reservation.html" class="btn-primary" style="margin-top:32px;">Réserver une activité</a>
+        </div>
+        <div class="reveal-right">
+          <p class="eyebrow">Calendrier</p>
+          <h3>Horaires d'activité</h3>
+          <div style="width:40px;height:1px;background:var(--magenta);margin:16px 0 24px;"></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text"><strong>Visites individuelles</strong> — Mercredi au samedi, sur réservation.</p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text"><strong>Ateliers création de vin</strong> — Jeudi au samedi, sur réservation.</p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text"><strong>Vinotarium</strong> — Mardi au samedi, de 10h à 17h.</p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text"><strong>Groupes &amp; séminaires</strong> — Toute l'année, 7j/7 sur demande.</p></div>
+          <div class="info-item"><div class="info-dot"></div><p class="info-text">Les activités sont proposées toute l'année. Certains créneaux varient selon la saison.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <div class="container">
+      <p class="eyebrow reveal">Offrir l'expérience</p>
+      <h2 class="reveal delay-1">Une activité en cadeau</h2>
+      <p class="reveal delay-2">Offrez une visite du domaine, un atelier création de vin ou une dégustation au Vinotarium — une expérience unique, authentique et mémorable au cœur de la Provence.</p>
+      <a href="contact-reservation.html" class="btn-white reveal delay-3">Offrir une expérience</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+          <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976b_insta.svg" alt="Instagram"></a>
+          <a href="https://www.facebook.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976c_facebook.svg" alt="Facebook"></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2024–2026 Domaine Terre de Mistral &middot; 2880 Route de Peynier, 13790 Rousset</p>
+        <div class="footer-links"><a href="index.html">Accueil</a><a href="contact-reservation.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a><a href="admin/index.html" style="opacity:0.3; font-size:10px;">Admin</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loader').classList.add('done'); }, 600); });
+    var nav = document.getElementById('mainNav');
+    var heroH = document.querySelector('.page-hero').offsetHeight;
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+      nav.classList.toggle('hero-mode', window.scrollY < heroH - 100);
+    }, { passive: true });
+    function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+    var revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('active'); observer.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el) { observer.observe(el); });
+  </script>
+</body>
+</html>

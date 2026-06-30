@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Domaine Viticole — Terre de Mistral, Rousset Provence</title>
+  <meta name="description" content="Découvrez le Domaine Terre de Mistral : 30 hectares de vignes en Provence, cuvées Rosés, Blancs et Rouges AOP Côtes de Provence, à Rousset.">
+  <meta property="og:title" content="Le Domaine Viticole — Terre de Mistral, Rousset">
+  <meta property="og:description" content="30 hectares de vignes en Provence, rosés d'exception et cuvées AOP Côtes de Provence. Découvrez l'histoire et les vins de Terre de Mistral.">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4def7d715c1ecc6fcf37_17-2.avif">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF8; --bg-alt:#F2ECE4; --bg-dark:#1E1A17; --white:#FFFFFF; --text:#1C1C1C; --text-mid:#4A4A4A; --text-muted:#7A7A7A; --magenta:#C8175E; --magenta-dk:#9E1149; --border:#E2D9CE; --font-head:'Cormorant Garamond',Georgia,serif; --font-body:'Montserrat',sans-serif; --ease:cubic-bezier(0.25,0.1,0.25,1); --ease-out:cubic-bezier(0.0,0.0,0.2,1); }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; overflow-x:hidden; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+
+    #loader { position:fixed; inset:0; z-index:9999; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.7s,visibility 0.7s; }
+    #loader.done { opacity:0; visibility:hidden; }
+    .loader-emblem { width:72px; height:72px; animation:loaderSpin 2s linear infinite; }
+    .loader-line { margin-top:24px; width:0; height:1px; background:var(--magenta); animation:loaderLine 1.6s var(--ease-out) 0.4s forwards; }
+    @keyframes loaderSpin { to { transform:rotate(360deg); } }
+    @keyframes loaderLine { to { width:80px; } }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; transition:background 0.4s,box-shadow 0.4s,padding 0.4s; }
+    nav.scrolled { background:rgba(250,250,248,0.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--border); padding:14px 48px; }
+    .nav-logo { display:flex; align-items:center; gap:12px; }
+    .nav-logo img.emblem { width:40px; height:40px; }
+    .nav-logo img.wordmark { height:24px; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); transition:color 0.2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--magenta); transform:scaleX(0); transition:transform 0.25s; }
+    .nav-links a:hover,.nav-links a.active { color:var(--magenta); }
+    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
+    .nav-reserve { display:inline-flex; align-items:center; padding:10px 22px; border:1.5px solid var(--magenta); color:var(--magenta); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.25s,color 0.25s; }
+    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
+    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.7); color:#fff; }
+    .nav-hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; background:none; border:none; padding:4px; }
+    .nav-hamburger span { display:block; width:24px; height:1.5px; background:var(--text); }
+    nav.hero-mode .nav-hamburger span { background:#fff; }
+
+    .page-hero { position:relative; height:58vh; min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.55)); }
+    .page-hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:0 24px; animation:heroFadeIn 1.2s var(--ease) 0.4s both; }
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    .page-hero-eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:14px; }
+    .page-hero-title { font-family:var(--font-head); font-size:clamp(38px,5vw,68px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:20px; }
+    .breadcrumb { display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; letter-spacing:0.1em; color:rgba(255,255,255,0.6); }
+    .breadcrumb a { color:rgba(255,255,255,0.6); transition:color 0.2s; }
+    .breadcrumb a:hover { color:#fff; }
+
+    .section { padding:96px 0; }
+    .section-alt { background:var(--bg-alt); }
+    .container { max-width:1200px; margin:0 auto; padding:0 48px; }
+    .container-wide { max-width:1400px; margin:0 auto; padding:0 48px; }
+    .eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--magenta); margin-bottom:14px; }
+    h2.section-title { font-family:var(--font-head); font-size:clamp(34px,4vw,56px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:24px; }
+    .section-body { font-size:15px; line-height:1.75; color:var(--text-mid); max-width:520px; }
+    .divider { width:40px; height:1px; background:var(--magenta); margin:20px 0 28px; }
+    .cta-link { display:inline-flex; align-items:center; gap:10px; margin-top:32px; font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--magenta); border-bottom:1px solid var(--magenta); padding-bottom:4px; transition:gap 0.2s; }
+    .cta-link:hover { gap:14px; }
+    .cta-link svg { width:14px; height:14px; flex-shrink:0; }
+    .btn-primary { display:inline-block; padding:14px 40px; background:var(--magenta); color:var(--white); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.2s; }
+    .btn-primary:hover { background:var(--magenta-dk); }
+
+    /* Split */
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:stretch; }
+    .split-reverse { direction:rtl; }
+    .split-reverse>* { direction:ltr; }
+    .split-img { position:relative; overflow:hidden; min-height:520px; }
+    .split-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.8s var(--ease); }
+    .split-img:hover img { transform:scale(1.04); }
+    .split-text { display:flex; flex-direction:column; justify-content:center; padding:72px 64px; background:var(--white); }
+    .split-text.bg-alt { background:var(--bg-alt); }
+
+    /* Stats bar */
+    .stats-bar { background:var(--bg-dark); padding:56px 0; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+    .stat-item { text-align:center; padding:0 32px; border-right:1px solid rgba(255,255,255,0.1); }
+    .stat-item:last-child { border-right:none; }
+    .stat-value { font-family:var(--font-head); font-size:clamp(40px,4vw,60px); font-weight:300; font-style:italic; color:var(--white); line-height:1; margin-bottom:10px; }
+    .stat-label { font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.45); }
+
+    /* Ticker */
+    .ticker { background:var(--magenta); padding:16px 0; overflow:hidden; }
+    .ticker-track { display:flex; align-items:center; gap:48px; white-space:nowrap; animation:tickerScroll 25s linear infinite; width:max-content; }
+    .ticker-item { font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.9); }
+    .ticker-dot { width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,0.4); flex-shrink:0; }
+    @keyframes tickerScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* Cépages grid */
+    .cepage-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); }
+    .cepage-item { background:var(--white); padding:28px 24px; }
+    .cepage-name { font-family:var(--font-head); font-size:18px; font-style:italic; margin-bottom:6px; }
+    .cepage-role { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--magenta); }
+
+    /* Cuvées */
+    .cuvees-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:56px; }
+    .cuvee-tab { padding:14px 28px; font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color 0.2s,border-color 0.2s; background:none; border-top:none; border-left:none; border-right:none; font-family:var(--font-body); }
+    .cuvee-tab.active,.cuvee-tab:hover { color:var(--magenta); border-bottom-color:var(--magenta); }
+    .cuvee-panel { display:none; }
+    .cuvee-panel.active { display:block; }
+    .cuvees-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .cuvee-card { background:var(--white); padding:36px 32px; border-top:3px solid var(--border); transition:border-color 0.3s,transform 0.3s; }
+    .cuvee-card:hover { border-top-color:var(--magenta); transform:translateY(-4px); }
+    .cuvee-color { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:middle; }
+    .color-red { background:#7B2D3A; }
+    .color-rose { background:#E8799A; }
+    .color-white { background:#D4C06A; }
+    .cuvee-appel { font-size:9px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px; }
+    .cuvee-name { font-family:var(--font-head); font-size:26px; font-style:italic; font-weight:400; margin-bottom:6px; line-height:1.2; }
+    .cuvee-millesime { font-size:11px; color:var(--text-muted); font-weight:500; letter-spacing:0.08em; margin-bottom:14px; }
+    .cuvee-cepages { font-size:12px; color:var(--text-mid); margin-bottom:14px; }
+    .cuvee-aromes { font-size:13px; color:var(--text-muted); font-style:italic; line-height:1.6; padding-top:14px; border-top:1px solid var(--border); }
+    .award-tag { display:inline-block; margin-top:12px; padding:4px 10px; background:var(--magenta); color:#fff; font-size:9px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; }
+
+    /* Chai section */
+    .chai-section { background:var(--bg-dark); padding:96px 0; }
+    .chai-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .chai-text .eyebrow { color:rgba(255,255,255,0.5); }
+    .chai-text h2 { font-family:var(--font-head); font-size:clamp(34px,4vw,52px); font-weight:300; font-style:italic; color:#fff; margin-bottom:24px; }
+    .chai-text p { font-size:15px; color:rgba(255,255,255,0.65); line-height:1.75; max-width:460px; margin-bottom:14px; }
+    .chai-img { position:relative; overflow:hidden; border-radius:0; }
+    .chai-img img { width:100%; height:480px; object-fit:cover; }
+
+    /* Boutique CTA */
+    .boutique-cta { background:var(--bg-alt); padding:80px 0; text-align:center; }
+    .boutique-cta h2 { font-family:var(--font-head); font-size:clamp(30px,3.5vw,48px); font-weight:300; font-style:italic; margin-bottom:16px; }
+    .boutique-cta p { font-size:15px; color:var(--text-mid); max-width:500px; margin:0 auto 32px; }
+
+    footer { background:var(--bg-dark); color:rgba(255,255,255,0.5); padding:48px 0 32px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:24px; }
+    .footer-logo { display:flex; align-items:center; gap:12px; }
+    .footer-logo img.emblem { width:36px; height:36px; filter:brightness(0) invert(1); opacity:0.6; }
+    .footer-logo img.wordmark { height:18px; filter:brightness(0) invert(1); opacity:0.5; }
+    .footer-socials { display:flex; gap:20px; }
+    .footer-socials a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-socials a:hover { opacity:1; }
+    .footer-socials img { width:20px; height:20px; filter:brightness(0) invert(1); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:11px; letter-spacing:0.06em; }
+    .footer-links { display:flex; gap:24px; font-size:11px; }
+    .footer-links a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-links a:hover { opacity:1; }
+
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-left { opacity:0; transform:translateX(-36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-right { opacity:0; transform:translateX(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal.active,.reveal-left.active,.reveal-right.active { opacity:1; transform:none; }
+    .delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; } .delay-4 { transition-delay:0.4s; }
+
+    .mobile-nav-overlay { position:fixed; inset:0; z-index:200; background:rgba(250,250,248,0.97); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; opacity:0; visibility:hidden; transition:opacity 0.3s,visibility 0.3s; }
+    .mobile-nav-overlay.open { opacity:1; visibility:visible; }
+    .mobile-nav-overlay a { font-family:var(--font-head); font-size:28px; font-weight:300; font-style:italic; color:var(--text); transition:color 0.2s; }
+    .mobile-nav-overlay a:hover { color:var(--magenta); }
+    .mobile-nav-close { position:absolute; top:24px; right:24px; background:none; border:none; cursor:pointer; font-size:28px; color:var(--text); }
+
+    @media (max-width:1024px) {
+      .nav-links { display:none; }
+      .nav-hamburger { display:flex; }
+      nav { padding:20px 24px; }
+      nav.scrolled { padding:14px 24px; }
+      .container,.container-wide { padding:0 24px; }
+      .split { grid-template-columns:1fr; }
+      .split-reverse { direction:ltr; }
+      .split-img { min-height:320px; }
+      .split-text { padding:48px 24px; }
+      .stats-grid { grid-template-columns:repeat(2,1fr); }
+      .stat-item { border-right:none; border-bottom:1px solid rgba(255,255,255,0.1); padding:24px; }
+      .cepage-grid { grid-template-columns:repeat(2,1fr); }
+      .cuvees-grid { grid-template-columns:1fr 1fr; }
+      .chai-inner { grid-template-columns:1fr; gap:40px; }
+    }
+    @media (max-width:640px) {
+      .section { padding:64px 0; }
+      .page-hero { height:52vh; min-height:360px; }
+      .cuvees-grid { grid-template-columns:1fr; }
+      .cepage-grid { grid-template-columns:1fr 1fr; }
+      .stats-grid { grid-template-columns:1fr 1fr; }
+      .footer-inner { flex-direction:column; gap:24px; text-align:center; }
+      .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
+      .footer-links { flex-wrap:wrap; justify-content:center; gap:12px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <img class="loader-emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+    <div class="loader-line"></div>
+  </div>
+
+  <div class="mobile-nav-overlay" id="mobileNav">
+    <button class="mobile-nav-close" onclick="closeMobileNav()">&#x2715;</button>
+    <a href="index.html" onclick="closeMobileNav()">Accueil</a>
+    <a href="le-domaine-viticole.html" onclick="closeMobileNav()">Le Domaine</a>
+    <a href="restaurant.html" onclick="closeMobileNav()">Restaurant</a>
+    <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à tapas</a>
+    <a href="oenotourisme.html" onclick="closeMobileNav()">Activités</a>
+    <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
+    <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
+    <a href="contact-reservation.html" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <nav id="mainNav" class="hero-mode">
+    <a href="index.html" class="nav-logo">
+      <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="Terre de Mistral">
+      <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+    </a>
+    <ul class="nav-links">
+      <li><a href="le-domaine-viticole.html" class="active">Le Domaine</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="bar-a-tapas.html">Bar à tapas</a></li>
+      <li><a href="oenotourisme.html">Activités</a></li>
+      <li><a href="evenements.html">Événements</a></li>
+      <li><a href="le-moulin.html">Moulin</a></li>
+    </ul>
+    <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
+    <button class="nav-hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="page-hero">
+    <img class="page-hero-bg" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4c051854082a0a4594e0_4-2.avif" alt="Vignoble Terre de Mistral AOP Côtes de Provence">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-hero-eyebrow">La vigne &amp; le vin</p>
+      <h1 class="page-hero-title">Le domaine<br>viticole</h1>
+      <nav class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Le Domaine</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal delay-1">
+          <p class="stat-value">60</p>
+          <p class="stat-label">Hectares de vignes</p>
+        </div>
+        <div class="stat-item reveal delay-2">
+          <p class="stat-value">16</p>
+          <p class="stat-label">Cuvées AOP &amp; IGP</p>
+        </div>
+        <div class="stat-item reveal delay-3">
+          <p class="stat-value">3</p>
+          <p class="stat-label">Huiles d'olive médaillées</p>
+        </div>
+        <div class="stat-item reveal delay-4">
+          <p class="stat-value">1981</p>
+          <p class="stat-label">Année de fondation</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Le vignoble -->
+  <section class="section" style="padding:0;">
+    <div class="split">
+      <div class="split-img reveal-left">
+        <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c49be2c99c1a9a51ed5f9_1-2.avif" alt="Vignes Terre de Mistral Rousset" loading="lazy">
+      </div>
+      <div class="split-text reveal-right">
+        <p class="eyebrow">Terroir</p>
+        <h2 class="section-title">Le vignoble<br>de Rousset</h2>
+        <div class="divider"></div>
+        <p class="section-body">Notre vignoble s'étend sur 60 hectares dans le secteur privilégié de Rousset, à l'ombre de la Montagne Sainte-Victoire — l'un des terroirs les plus distinctifs de l'appellation Côtes de Provence. Sols argileux-calcaires, ensoleillement exceptionnel et Mistral régulier composent un microclimat idéal.</p>
+        <p class="section-body" style="margin-top:16px;">Notre spécialisation dans l'élaboration de vins rosés fait la renommée de nos cuvées. Régulièrement récompensés lors de concours nationaux et internationaux, nos vins reflètent l'identité profonde de cette terre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cépages -->
+  <section class="section section-alt">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;" class="reveal">
+        <p class="eyebrow">Les cépages cultivés</p>
+        <h2 class="section-title">La palette aromatique</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p style="font-size:14px; color:var(--text-muted); max-width:500px; margin:0 auto;">Nos cépages rouges, blancs et rosés reflètent la richesse de la viticulture provençale.</p>
+      </div>
+      <div class="cepage-grid">
+        <div class="cepage-item reveal delay-1"><p class="cepage-name">Grenache</p><p class="cepage-role">Rouge &amp; Rosé · Dominant</p></div>
+        <div class="cepage-item reveal delay-2"><p class="cepage-name">Syrah</p><p class="cepage-role">Rouge &amp; Rosé</p></div>
+        <div class="cepage-item reveal delay-3"><p class="cepage-name">Cabernet Sauvignon</p><p class="cepage-role">Rouge</p></div>
+        <div class="cepage-item reveal delay-4"><p class="cepage-name">Cinsault</p><p class="cepage-role">Rouge &amp; Rosé</p></div>
+        <div class="cepage-item reveal delay-1"><p class="cepage-name">Rolle (Vermentino)</p><p class="cepage-role">Blanc &amp; Rosé</p></div>
+        <div class="cepage-item reveal delay-2"><p class="cepage-name">Viognier</p><p class="cepage-role">Blanc</p></div>
+        <div class="cepage-item reveal delay-3"><p class="cepage-name">Ugni Blanc</p><p class="cepage-role">Blanc</p></div>
+        <div class="cepage-item reveal delay-4"><p class="cepage-name">Colombard</p><p class="cepage-role">Blanc · IGP</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker cuvées -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-item">AOP Côtes de Provence</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Cru Classé Sainte-Victoire</div><div class="ticker-dot"></div>
+      <div class="ticker-item">IGP Méditerranée</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Concours Général Agricole</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Sélection Terre de Vin 2024</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Decanter World Wine Awards</div><div class="ticker-dot"></div>
+      <!-- duplicate -->
+      <div class="ticker-item">AOP Côtes de Provence</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Cru Classé Sainte-Victoire</div><div class="ticker-dot"></div>
+      <div class="ticker-item">IGP Méditerranée</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Concours Général Agricole</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Sélection Terre de Vin 2024</div><div class="ticker-dot"></div>
+      <div class="ticker-item">Decanter World Wine Awards</div><div class="ticker-dot"></div>
+    </div>
+  </div>
+
+  <!-- Nos cuvées -->
+  <section class="section" id="cuvees">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:48px;" class="reveal">
+        <p class="eyebrow">Notre gamme</p>
+        <h2 class="section-title">Nos cuvées</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="cuvees-tabs reveal">
+        <button class="cuvee-tab active" onclick="showCuvee('rose',this)"><span class="cuvee-color color-rose"></span> Rosés</button>
+        <button class="cuvee-tab" onclick="showCuvee('rouge',this)"><span class="cuvee-color color-red"></span> Rouges</button>
+        <button class="cuvee-tab" onclick="showCuvee('blanc',this)"><span class="cuvee-color color-white"></span> Blancs</button>
+      </div>
+
+      <div id="panel-rose" class="cuvee-panel active">
+        <div class="cuvees-grid">
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-rose"></span>Rosé · AOP Cru Ste-Victoire</p>
+            <h3 class="cuvee-name">Alix</h3>
+            <p class="cuvee-millesime">Millésime 2024</p>
+            <p class="cuvee-cepages">100% Grenache</p>
+            <p class="cuvee-aromes">Arômes de mandarine, citron, pamplemousse. Bouche fraîche et tendue, finale minérale.</p>
+            <span class="award-tag">Médaille Or — Concours Général 2024</span>
+          </div>
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-rose"></span>Rosé · AOP Côtes de Provence</p>
+            <h3 class="cuvee-name">Rosalie</h3>
+            <p class="cuvee-millesime">Millésime 2025</p>
+            <p class="cuvee-cepages">Syrah, Grenache, Rolle</p>
+            <p class="cuvee-aromes">Nez floral et fruité — fraise, pêche blanche. Rondeur équilibrée, fin de bouche fraîche.</p>
+          </div>
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-rose"></span>Rosé · IGP Méditerranée</p>
+            <h3 class="cuvee-name">Zaello</h3>
+            <p class="cuvee-millesime">Millésime 2025</p>
+            <p class="cuvee-cepages">Grenache, Cinsault</p>
+            <p class="cuvee-aromes">Robe pâle aux reflets dorés. Bouche vive et généreuse, arômes de fruits rouges légers.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-rouge" class="cuvee-panel">
+        <div class="cuvees-grid">
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-red"></span>Rouge · AOP Cru Ste-Victoire</p>
+            <h3 class="cuvee-name">Nadia</h3>
+            <p class="cuvee-millesime">Cru 2022</p>
+            <p class="cuvee-cepages">Syrah, Grenache, Cabernet Sauvignon</p>
+            <p class="cuvee-aromes">Notes de mûre, kirsch, épices douces. Élevage 18 mois en barrique. Tanins soyeux et persistance en bouche.</p>
+            <span class="award-tag">Sélection Terre de Vin 2024</span>
+          </div>
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-red"></span>Rouge · AOP Cru Ste-Victoire</p>
+            <h3 class="cuvee-name">Adrien</h3>
+            <p class="cuvee-millesime">Cru 2023</p>
+            <p class="cuvee-cepages">100% Grenache</p>
+            <p class="cuvee-aromes">Griotte, cerise noire, garrigue. Expression pure du Grenache en terroir de grès. Structure élégante.</p>
+          </div>
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-red"></span>Rouge · AOP Côtes de Provence</p>
+            <h3 class="cuvee-name">Zaello Rouge</h3>
+            <p class="cuvee-millesime">Millésime 2023</p>
+            <p class="cuvee-cepages">Syrah &amp; Grenache</p>
+            <p class="cuvee-aromes">Robe profonde aux reflets violets. Fruits noirs, épices, poivre. Un rouge accessible et charnu.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-blanc" class="cuvee-panel">
+        <div class="cuvees-grid">
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-white"></span>Blanc · AOP Cru Ste-Victoire</p>
+            <h3 class="cuvee-name">Nadia Blanc</h3>
+            <p class="cuvee-millesime">Cru 2023</p>
+            <p class="cuvee-cepages">100% Rolle — élevé 8 mois en fût</p>
+            <p class="cuvee-aromes">Agrumes, fleurs blanches, vanille légère. Corps onctueux, belle acidité, finale longue et saline.</p>
+            <span class="award-tag">Médaille Argent 2024</span>
+          </div>
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-white"></span>Blanc · IGP Méditerranée</p>
+            <h3 class="cuvee-name">Rosalie Blanc</h3>
+            <p class="cuvee-millesime">Millésime 2024</p>
+            <p class="cuvee-cepages">Viognier, Colombard, Ugni Blanc</p>
+            <p class="cuvee-aromes">Nez printanier de pêche et fleurs. Bouche vive, fraîche, idéale à l'apéritif ou sur poissons.</p>
+          </div>
+          <div class="cuvee-card">
+            <p class="cuvee-appel"><span class="cuvee-color color-white"></span>Blanc · AOP Côtes de Provence</p>
+            <h3 class="cuvee-name">Zaello Blanc</h3>
+            <p class="cuvee-millesime">Millésime 2025</p>
+            <p class="cuvee-cepages">Rolle &amp; Ugni Blanc</p>
+            <p class="cuvee-aromes">Arômes de citron vert, amande fraîche, menthe. Tension et fraîcheur en bouche. Accord poissons &amp; fromages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Le Chai -->
+  <div class="chai-section">
+    <div class="container">
+      <div class="chai-inner">
+        <div class="chai-text reveal-left">
+          <p class="eyebrow">Vinification</p>
+          <h2>Le Chai</h2>
+          <p>Notre chai de vinification a été modernisé pour permettre une maîtrise parfaite de chaque étape de l'élaboration. Du pressurage pneumatique à la fermentation thermorégulée, chaque geste technique est au service de l'expression du terroir.</p>
+          <p>Pour nos cuvées de garde, des barriques de chêne français (225 L) permettent un élevage de 8 à 18 mois. Cette patience est la condition d'une complexité aromatique que l'on retrouve dans chaque bouteille de la gamme Nadia et Adrien.</p>
+          <a href="contact-reservation.html" class="cta-link" style="color:#fff;border-color:rgba(255,255,255,0.4);">Visiter le chai <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M7 1l6 6-6 6"/></svg></a>
+        </div>
+        <div class="chai-img reveal-right">
+          <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4c4f5924dbb5a26e7729_5-2.avif" alt="Le chai — Domaine Terre de Mistral" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutique CTA -->
+  <div class="boutique-cta">
+    <div class="container">
+      <p class="eyebrow reveal">Nos vins en boutique</p>
+      <h2 class="reveal delay-1">Commander nos cuvées</h2>
+      <p class="reveal delay-2">Toutes nos cuvées sont disponibles à la boutique du domaine — du mardi au samedi. Dégustation offerte sur place avant tout achat.</p>
+      <a href="contact-reservation.html" class="btn-primary reveal delay-3">Visiter la boutique</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+          <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976b_insta.svg" alt="Instagram"></a>
+          <a href="https://www.facebook.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976c_facebook.svg" alt="Facebook"></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2024–2026 Domaine Terre de Mistral &middot; 2880 Route de Peynier, 13790 Rousset</p>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="contact-reservation.html">Contact</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="politique-confidentialite.html">Confidentialité</a>
+          <a href="admin/index.html" style="opacity:0.4; font-size:10px;">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loader').classList.add('done'); }, 600); });
+    var nav = document.getElementById('mainNav');
+    var heroH = document.querySelector('.page-hero').offsetHeight;
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+      nav.classList.toggle('hero-mode', window.scrollY < heroH - 100);
+    }, { passive: true });
+    function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+    var revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('active'); observer.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el) { observer.observe(el); });
+    function showCuvee(id, btn) {
+      document.querySelectorAll('.cuvee-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.cuvee-tab').forEach(function(t) { t.classList.remove('active'); });
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions Légales — Terre de Mistral</title>
+  <meta name="description" content="Mentions légales du site web du Domaine Terre de Mistral — éditeur, hébergement, propriété intellectuelle, données personnelles, cookies.">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF8; --bg-alt:#F2ECE4; --bg-dark:#1E1A17; --white:#FFFFFF; --text:#1C1C1C; --text-mid:#4A4A4A; --text-muted:#7A7A7A; --magenta:#C8175E; --magenta-dk:#9E1149; --border:#E2D9CE; --font-head:'Cormorant Garamond',Georgia,serif; --font-body:'Montserrat',sans-serif; --ease:cubic-bezier(0.25,0.1,0.25,1); --ease-out:cubic-bezier(0.0,0.0,0.2,1); }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; overflow-x:hidden; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+
+    #loader { position:fixed; inset:0; z-index:9999; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.7s,visibility 0.7s; }
+    #loader.done { opacity:0; visibility:hidden; }
+    .loader-emblem { width:72px; height:72px; animation:loaderSpin 2s linear infinite; }
+    .loader-line { margin-top:24px; width:0; height:1px; background:var(--magenta); animation:loaderLine 1.6s var(--ease-out) 0.4s forwards; }
+    @keyframes loaderSpin { to { transform:rotate(360deg); } }
+    @keyframes loaderLine { to { width:80px; } }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; transition:background 0.4s,box-shadow 0.4s,padding 0.4s; }
+    nav.scrolled { background:rgba(250,250,248,0.96); backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--border); padding:14px 48px; }
+    .nav-logo { display:flex; align-items:center; gap:12px; }
+    .nav-logo img.emblem { width:40px; height:40px; }
+    .nav-logo img.wordmark { height:24px; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; transition:color 0.25s; }
+    .nav-links a:hover { color:var(--magenta); }
+    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
+    nav.hero-mode .nav-logo img.wordmark { filter:brightness(0) invert(1); }
+    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.5)!important; color:var(--white)!important; }
+    .nav-reserve { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; border:1px solid var(--magenta); color:var(--magenta); padding:9px 22px; transition:background 0.25s,color 0.25s; }
+    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .hamburger span { display:block; width:24px; height:1px; background:currentColor; }
+    nav.hero-mode .hamburger { color:var(--white); }
+    .mobile-nav { position:fixed; inset:0; z-index:200; background:var(--bg-dark); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; transform:translateX(100%); transition:transform 0.45s var(--ease); }
+    .mobile-nav.open { transform:translateX(0); }
+    .mobile-nav a { font-family:var(--font-head); font-size:clamp(28px,6vw,40px); font-weight:300; color:var(--white); }
+    .mobile-nav a:hover { color:var(--magenta); }
+    .mobile-close { position:absolute; top:24px; right:24px; background:none; border:none; color:var(--white); font-size:32px; cursor:pointer; }
+
+    .page-hero { position:relative; height:42vh; min-height:300px; display:flex; align-items:flex-end; overflow:hidden; }
+    .page-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(30,26,23,0.3) 0%,rgba(30,26,23,0.72) 100%); }
+    .page-hero-content { position:relative; z-index:1; padding:0 48px 48px; }
+    .page-hero-eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:12px; }
+    .page-hero-title { font-family:var(--font-head); font-size:clamp(32px,5vw,60px); font-weight:300; color:var(--white); line-height:1.1; }
+
+    .container { max-width:860px; margin:0 auto; padding:0 48px; }
+    .section { padding:80px 0; }
+
+    /* Legal content */
+    .legal-content { padding:72px 0 96px; }
+    .legal-section { margin-bottom:52px; padding-bottom:52px; border-bottom:1px solid var(--border); }
+    .legal-section:last-child { border-bottom:none; }
+    .legal-section-number { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--magenta); margin-bottom:10px; }
+    .legal-section-title { font-family:var(--font-head); font-size:28px; font-weight:400; margin-bottom:20px; line-height:1.2; }
+    .legal-section p { font-size:14px; color:var(--text-mid); line-height:1.85; margin-bottom:12px; }
+    .legal-section p:last-child { margin-bottom:0; }
+    .legal-section ul { font-size:14px; color:var(--text-mid); line-height:1.85; padding-left:20px; margin-bottom:12px; }
+    .legal-section ul li { margin-bottom:6px; }
+    .legal-section strong { color:var(--text); font-weight:600; }
+    .legal-section a { color:var(--magenta); text-decoration:underline; }
+    .info-table { width:100%; border-collapse:collapse; font-size:14px; margin-bottom:16px; }
+    .info-table td { padding:10px 0; border-bottom:1px solid var(--border); vertical-align:top; }
+    .info-table td:first-child { font-weight:600; color:var(--text); width:220px; padding-right:20px; }
+    .info-table td:last-child { color:var(--text-mid); }
+    .info-table tr:last-child td { border-bottom:none; }
+    .placeholder { background:rgba(200,23,94,0.06); border:1px dashed rgba(200,23,94,0.3); padding:2px 6px; font-size:12px; color:var(--magenta); font-style:italic; }
+
+    /* Footer */
+    footer { background:var(--bg-dark); color:var(--white); padding:64px 0 36px; }
+    .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,0.1); }
+    .footer-brand { display:flex; flex-direction:column; gap:16px; }
+    .footer-brand img.emblem { width:36px; filter:brightness(0) invert(1); opacity:0.8; }
+    .footer-brand img.wordmark { height:18px; filter:brightness(0) invert(1); opacity:0.6; }
+    .footer-brand p { font-size:13px; color:rgba(255,255,255,0.4); line-height:1.7; }
+    .footer-col h4 { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:14px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-col ul a { font-size:13px; color:rgba(255,255,255,0.6); transition:color 0.25s; }
+    .footer-col ul a:hover { color:var(--white); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:24px; flex-wrap:wrap; gap:10px; }
+    .footer-bottom p { font-size:11px; color:rgba(255,255,255,0.28); }
+    .footer-legal { display:flex; gap:20px; }
+    .footer-legal a { font-size:11px; color:rgba(255,255,255,0.3); transition:color 0.2s; }
+    .footer-legal a:hover { color:rgba(255,255,255,0.6); }
+
+    @media(max-width:900px){
+      nav { padding:18px 24px; }
+      nav.scrolled { padding:12px 24px; }
+      .nav-links { display:none; }
+      .nav-reserve { display:none; }
+      .hamburger { display:flex; }
+      .page-hero-content { padding:0 24px 36px; }
+      .container { padding:0 24px; }
+      .info-table td:first-child { width:160px; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:600px){
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
+      .footer-legal { flex-wrap:wrap; justify-content:center; gap:10px 16px; }
+    }
+  </style>
+</head>
+<body>
+<div id="loader">
+  <img class="loader-emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+  <div class="loader-line"></div>
+</div>
+
+<nav id="mainNav" class="hero-mode">
+  <a href="index.html" class="nav-logo">
+    <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+    <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+  </a>
+  <ul class="nav-links">
+    <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
+    <li><a href="restaurant.html">Restaurant</a></li>
+    <li><a href="bar-a-tapas.html">Bar à Tapas</a></li>
+    <li><a href="oenotourisme.html">Œnotourisme</a></li>
+    <li><a href="evenements.html">Événements</a></li>
+    <li><a href="le-moulin.html">Le Moulin</a></li>
+  </ul>
+  <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
+  <button class="hamburger" onclick="openMobileNav()" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">&#x2715;</button>
+  <a href="index.html" onclick="closeMobileNav()">Accueil</a>
+  <a href="le-domaine-viticole.html" onclick="closeMobileNav()">Le Domaine</a>
+  <a href="restaurant.html" onclick="closeMobileNav()">Restaurant</a>
+  <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à Tapas</a>
+  <a href="oenotourisme.html" onclick="closeMobileNav()">Œnotourisme</a>
+  <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
+  <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
+  <a href="contact-reservation.html" onclick="closeMobileNav()">Contact &amp; Réservation</a>
+</div>
+
+<section class="page-hero">
+  <img class="page-hero-img" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4def7d715c1ecc6fcf37_17-2.avif" alt="Domaine Terre de Mistral — Mentions légales">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <p class="page-hero-eyebrow">Informations légales</p>
+    <h1 class="page-hero-title">Mentions Légales</h1>
+  </div>
+</section>
+
+<div class="legal-content">
+  <div class="container">
+
+    <div class="legal-section">
+      <p class="legal-section-number">01 — Éditeur du site</p>
+      <h2 class="legal-section-title">Informations sur l'éditeur</h2>
+      <table class="info-table">
+        <tr><td>Raison sociale</td><td>Domaine Terre de Mistral</td></tr>
+        <tr><td>Forme juridique</td><td>SARL</td></tr>
+        <tr><td>Siège social</td><td>2880 Route de Peynier, 13790 Rousset, France</td></tr>
+        <tr><td>Téléphone</td><td><a href="tel:+33442291484">04 42 29 14 84</a></td></tr>
+        <tr><td>Email</td><td><a href="mailto:contact@terre-de-mistral.com">contact@terre-de-mistral.com</a></td></tr>
+        <tr><td>RCS</td><td>Aix-en-Provence — <span class="placeholder">Numéro RCS à compléter</span></td></tr>
+        <tr><td>Capital social</td><td><span class="placeholder">Montant à compléter</span></td></tr>
+        <tr><td>N° TVA intracom.</td><td><span class="placeholder">FR XX XXX XXX XXX — à compléter</span></td></tr>
+      </table>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">02 — Direction de la publication</p>
+      <h2 class="legal-section-title">Directeur de la publication</h2>
+      <p><span class="placeholder">Nom du directeur de publication — à compléter par le client</span></p>
+      <p>Responsable légal du contenu publié sur ce site.</p>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">03 — Hébergement</p>
+      <h2 class="legal-section-title">Hébergeur du site</h2>
+      <table class="info-table">
+        <tr><td>Société</td><td>Webflow, Inc.</td></tr>
+        <tr><td>Adresse</td><td>398 11th Street, 2nd Floor, San Francisco, CA 94103, États-Unis</td></tr>
+        <tr><td>Site web</td><td><a href="https://webflow.com" target="_blank" rel="noopener">webflow.com</a></td></tr>
+      </table>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">04 — Propriété intellectuelle</p>
+      <h2 class="legal-section-title">Droits d'auteur et propriété intellectuelle</h2>
+      <p>L'ensemble des éléments constituant ce site internet — textes, photographies, illustrations, vidéos, logos, icônes, graphismes — est la propriété exclusive du <strong>Domaine Terre de Mistral</strong> ou de leurs auteurs respectifs et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle.</p>
+      <p>Toute reproduction, représentation, modification, publication, adaptation, totale ou partielle, des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite sauf autorisation écrite préalable du Domaine Terre de Mistral.</p>
+      <p>Toute exploitation non autorisée du site ou de l'un quelconque des éléments qu'il contient sera considérée comme constitutive d'une contrefaçon et poursuivie conformément aux dispositions des articles L.335-2 et suivants du Code de Propriété Intellectuelle.</p>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">05 — Données personnelles (RGPD)</p>
+      <h2 class="legal-section-title">Protection des données personnelles</h2>
+      <p>Conformément au Règlement Général sur la Protection des Données (RGPD) du 27 avril 2016 et à la loi Informatique et Libertés du 6 janvier 1978 modifiée, le Domaine Terre de Mistral s'engage à protéger la vie privée des utilisateurs de ce site.</p>
+      <p>Les données à caractère personnel collectées via les formulaires de réservation et de contact (nom, prénom, adresse email, numéro de téléphone, messages) sont utilisées exclusivement dans le cadre du traitement de vos demandes. Elles ne sont jamais cédées, louées ou vendues à des tiers à des fins commerciales.</p>
+      <p><strong>Durée de conservation :</strong> Les données sont conservées pendant une durée maximale de 3 ans à compter du dernier contact.</p>
+      <p><strong>Vos droits :</strong> Conformément à la réglementation applicable, vous disposez des droits d'accès, de rectification, de suppression, de limitation du traitement, de portabilité et d'opposition de vos données. Pour exercer ces droits, contactez-nous à : <a href="mailto:contact@terre-de-mistral.com">contact@terre-de-mistral.com</a></p>
+      <p>Vous disposez également du droit d'introduire une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés) — <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a></p>
+      <p>Pour plus d'informations, consultez notre <a href="politique-confidentialite.html">Politique de confidentialité</a>.</p>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">06 — Cookies</p>
+      <h2 class="legal-section-title">Gestion des cookies</h2>
+      <p>Ce site utilise uniquement des <strong>cookies techniques</strong> nécessaires à son bon fonctionnement (gestion de session, préférences d'affichage). Ces cookies ne collectent aucune donnée personnelle à des fins publicitaires ou de tracking.</p>
+      <p>Aucun cookie publicitaire ou de suivi tiers (Google Analytics, Facebook Pixel, etc.) n'est déposé sur votre terminal sans votre consentement explicite.</p>
+      <p>Vous pouvez configurer votre navigateur pour refuser les cookies. Cependant, certaines fonctionnalités du site pourraient être affectées.</p>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">07 — Liens hypertextes</p>
+      <h2 class="legal-section-title">Liens vers des sites tiers</h2>
+      <p>Ce site peut contenir des liens hypertextes vers d'autres sites internet. Le Domaine Terre de Mistral ne dispose d'aucun moyen de contrôler le contenu des sites tiers et ne peut être tenu responsable de leur contenu ou des dommages pouvant résulter de leur consultation.</p>
+      <p>La création de liens hypertextes vers les pages de ce site est autorisée sous réserve que ces liens n'induisent pas en erreur les utilisateurs et respectent les droits de propriété intellectuelle du Domaine Terre de Mistral.</p>
+    </div>
+
+    <div class="legal-section">
+      <p class="legal-section-number">08 — Loi applicable et juridiction</p>
+      <h2 class="legal-section-title">Droit applicable</h2>
+      <p>Les présentes mentions légales sont soumises au <strong>droit français</strong>. En cas de litige relatif à l'utilisation de ce site, les tribunaux français seront seuls compétents.</p>
+      <p>Juridiction compétente : <strong>Tribunal de Commerce d'Aix-en-Provence</strong></p>
+      <p style="margin-top:24px; font-size:13px; color:var(--text-muted);">Dernière mise à jour : Juin 2026</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="container" style="max-width:1200px;">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex; gap:12px; align-items:center;">
+          <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+          <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+        </div>
+        <p>2880 Route de Peynier, 13790 Rousset, Provence</p>
+      </div>
+      <div class="footer-col">
+        <h4>Le Domaine</h4>
+        <ul>
+          <li><a href="le-domaine-viticole.html">Vignoble &amp; Cuvées</a></li>
+          <li><a href="le-moulin.html">Le Moulin</a></li>
+          <li><a href="oenotourisme.html">Œnotourisme</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Restauration</h4>
+        <ul>
+          <li><a href="restaurant.html">Restaurant</a></li>
+          <li><a href="bar-a-tapas.html">Bar à Tapas</a></li>
+          <li><a href="contact-reservation.html">Réservation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+          <li><a href="admin/index.html" style="color:rgba(255,255,255,0.2); font-size:11px;">Administration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024–2026 Domaine Terre de Mistral — Tous droits réservés</p>
+      <div class="footer-legal">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loader').classList.add('done'); }, 600); });
+  var nav = document.getElementById('mainNav');
+  var heroH = document.querySelector('.page-hero').offsetHeight;
+  nav.classList.add('hero-mode');
+  window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 80); nav.classList.toggle('hero-mode', window.scrollY < heroH - 100); }, { passive: true });
+  function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+  function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+</body>
+</html>

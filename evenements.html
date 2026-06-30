@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Événements &amp; Séminaires — Terre de Mistral, Rousset</title>
+  <meta name="description" content="Séminaires, mariages, dîners privés et soirées en Provence — organisez votre événement dans le cadre unique du Domaine Terre de Mistral à Rousset.">
+  <meta property="og:title" content="Événements &amp; Séminaires — Terre de Mistral">
+  <meta property="og:description" content="Mariages, séminaires, dîners privés : le Domaine Terre de Mistral, écrin provençal unique pour vos événements professionnels et personnels.">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4def7d715c1ecc6fcf37_17-2.avif">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF8; --bg-alt:#F2ECE4; --bg-dark:#1E1A17; --white:#FFFFFF; --text:#1C1C1C; --text-mid:#4A4A4A; --text-muted:#7A7A7A; --magenta:#C8175E; --magenta-dk:#9E1149; --border:#E2D9CE; --font-head:'Cormorant Garamond',Georgia,serif; --font-body:'Montserrat',sans-serif; --ease:cubic-bezier(0.25,0.1,0.25,1); --ease-out:cubic-bezier(0.0,0.0,0.2,1); }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; overflow-x:hidden; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+
+    #loader { position:fixed; inset:0; z-index:9999; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.7s,visibility 0.7s; }
+    #loader.done { opacity:0; visibility:hidden; }
+    .loader-emblem { width:72px; height:72px; animation:loaderSpin 2s linear infinite; }
+    .loader-line { margin-top:24px; width:0; height:1px; background:var(--magenta); animation:loaderLine 1.6s var(--ease-out) 0.4s forwards; }
+    @keyframes loaderSpin { to { transform:rotate(360deg); } }
+    @keyframes loaderLine { to { width:80px; } }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; transition:background 0.4s,box-shadow 0.4s,padding 0.4s; }
+    nav.scrolled { background:rgba(250,250,248,0.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--border); padding:14px 48px; }
+    .nav-logo { display:flex; align-items:center; gap:12px; }
+    .nav-logo img.emblem { width:40px; height:40px; }
+    .nav-logo img.wordmark { height:24px; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); transition:color 0.2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--magenta); transform:scaleX(0); transition:transform 0.25s; }
+    .nav-links a:hover,.nav-links a.active { color:var(--magenta); }
+    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
+    .nav-reserve { display:inline-flex; align-items:center; padding:10px 22px; border:1.5px solid var(--magenta); color:var(--magenta); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.25s,color 0.25s; }
+    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
+    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.7); color:#fff; }
+    .nav-hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; background:none; border:none; padding:4px; }
+    .nav-hamburger span { display:block; width:24px; height:1.5px; background:var(--text); }
+    nav.hero-mode .nav-hamburger span { background:#fff; }
+
+    .page-hero { position:relative; height:58vh; min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.6)); }
+    .page-hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:0 24px; animation:heroFadeIn 1.2s var(--ease) 0.4s both; }
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    .page-hero-eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:14px; }
+    .page-hero-title { font-family:var(--font-head); font-size:clamp(38px,5vw,68px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:20px; }
+    .breadcrumb { display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; letter-spacing:0.1em; color:rgba(255,255,255,0.6); }
+    .breadcrumb a { color:rgba(255,255,255,0.6); transition:color 0.2s; }
+    .breadcrumb a:hover { color:#fff; }
+
+    .section { padding:96px 0; }
+    .section-alt { background:var(--bg-alt); }
+    .container { max-width:1200px; margin:0 auto; padding:0 48px; }
+    .eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--magenta); margin-bottom:14px; }
+    h2.section-title { font-family:var(--font-head); font-size:clamp(34px,4vw,56px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:24px; }
+    .section-body { font-size:15px; line-height:1.75; color:var(--text-mid); max-width:520px; }
+    .divider { width:40px; height:1px; background:var(--magenta); margin:20px 0 28px; }
+    .btn-primary { display:inline-block; padding:14px 40px; background:var(--magenta); color:var(--white); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.2s; }
+    .btn-primary:hover { background:var(--magenta-dk); }
+
+    /* Recurring events */
+    .recurring-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .recurring-card { background:var(--white); overflow:hidden; }
+    .recurring-card-img { aspect-ratio:16/9; overflow:hidden; }
+    .recurring-card-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s var(--ease); }
+    .recurring-card:hover .recurring-card-img img { transform:scale(1.06); }
+    .recurring-card-body { padding:32px 28px; }
+    .recurring-card-cat { font-size:9px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--magenta); margin-bottom:10px; }
+    .recurring-card-name { font-family:var(--font-head); font-size:24px; font-style:italic; font-weight:400; margin-bottom:10px; line-height:1.2; }
+    .recurring-card-desc { font-size:13px; color:var(--text-mid); line-height:1.7; }
+    .recurring-card-tag { display:inline-block; margin-top:14px; padding:5px 12px; background:var(--bg-alt); font-size:9px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); }
+
+    /* Calendar / Event list */
+    .event-filter { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:48px; }
+    .filter-btn { padding:12px 24px; font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color 0.2s,border-color 0.2s; background:none; border-top:none; border-left:none; border-right:none; font-family:var(--font-body); }
+    .filter-btn.active,.filter-btn:hover { color:var(--magenta); border-bottom-color:var(--magenta); }
+    .events-list { display:flex; flex-direction:column; gap:0; }
+    .event-item { display:grid; grid-template-columns:120px 1fr auto; gap:32px; align-items:center; padding:24px 0; border-bottom:1px solid var(--border); }
+    .event-item:last-child { border-bottom:none; }
+    .event-date { text-align:center; }
+    .event-day { font-family:var(--font-head); font-size:40px; font-weight:300; font-style:italic; color:var(--magenta); line-height:1; }
+    .event-month { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-muted); }
+    .event-info h3 { font-family:var(--font-head); font-size:22px; font-weight:400; font-style:italic; margin-bottom:4px; }
+    .event-info p { font-size:13px; color:var(--text-muted); }
+    .event-tag { display:inline-block; margin-top:6px; padding:4px 10px; border:1px solid var(--border); font-size:9px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); }
+    .event-price { font-family:var(--font-head); font-size:20px; font-weight:300; color:var(--magenta); text-align:right; flex-shrink:0; }
+    .event-price.free { color:var(--text-muted); font-size:13px; font-family:var(--font-body); font-style:italic; }
+
+    /* Estivales highlight */
+    .estivales-banner { background:var(--bg-dark); padding:80px 0; }
+    .estivales-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .estivales-text .eyebrow { color:rgba(255,255,255,0.5); }
+    .estivales-text h2 { font-family:var(--font-head); font-size:clamp(32px,4vw,52px); font-weight:300; font-style:italic; color:#fff; margin-bottom:16px; }
+    .estivales-text p { font-size:15px; color:rgba(255,255,255,0.65); line-height:1.75; max-width:440px; }
+    .estivales-text .price-badge { display:inline-flex; align-items:center; gap:10px; margin-top:28px; padding:14px 24px; border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.8); font-size:13px; }
+    .estivales-text .price-badge strong { color:#fff; font-size:18px; font-family:var(--font-head); font-style:italic; font-weight:300; }
+    .estivales-concerts { display:flex; flex-direction:column; gap:0; }
+    .concert-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); }
+    .concert-row:last-child { border-bottom:none; }
+    .concert-date { font-size:11px; color:rgba(255,255,255,0.4); width:72px; flex-shrink:0; }
+    .concert-name { font-family:var(--font-head); font-size:18px; font-weight:400; font-style:italic; color:rgba(255,255,255,0.85); flex:1; padding:0 16px; }
+    .concert-genre { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; text-transform:uppercase; }
+
+    /* Private events */
+    .private-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+    .private-card { background:var(--white); padding:48px 40px; border-top:3px solid var(--border); transition:border-color 0.3s; }
+    .private-card:hover { border-top-color:var(--magenta); }
+    .private-card .eyebrow { margin-bottom:10px; }
+    .private-card h3 { font-family:var(--font-head); font-size:28px; font-weight:400; font-style:italic; margin-bottom:14px; }
+    .private-card p { font-size:14px; color:var(--text-mid); line-height:1.75; }
+    .private-card ul { margin-top:20px; list-style:none; }
+    .private-card ul li { font-size:13px; color:var(--text-muted); padding:7px 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+    .private-card ul li::before { content:''; display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--magenta); flex-shrink:0; }
+    .private-card ul li:last-child { border-bottom:none; }
+
+    /* CTA */
+    .cta-band { background:var(--magenta); padding:72px 0; text-align:center; }
+    .cta-band .eyebrow { color:rgba(255,255,255,0.7); }
+    .cta-band h2 { font-family:var(--font-head); font-size:clamp(28px,3.5vw,46px); font-weight:300; font-style:italic; color:#fff; margin-bottom:16px; }
+    .cta-band p { font-size:15px; color:rgba(255,255,255,0.8); max-width:500px; margin:0 auto 32px; }
+    .btn-white { display:inline-block; padding:14px 40px; border:1.5px solid rgba(255,255,255,0.7); color:#fff; font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; transition:background 0.25s; }
+    .btn-white:hover { background:rgba(255,255,255,0.12); }
+
+    footer { background:var(--bg-dark); color:rgba(255,255,255,0.5); padding:48px 0 32px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:24px; }
+    .footer-logo { display:flex; align-items:center; gap:12px; }
+    .footer-logo img.emblem { width:36px; height:36px; filter:brightness(0) invert(1); opacity:0.6; }
+    .footer-logo img.wordmark { height:18px; filter:brightness(0) invert(1); opacity:0.5; }
+    .footer-socials { display:flex; gap:20px; }
+    .footer-socials a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-socials a:hover { opacity:1; }
+    .footer-socials img { width:20px; height:20px; filter:brightness(0) invert(1); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:11px; letter-spacing:0.06em; }
+    .footer-links { display:flex; gap:24px; font-size:11px; }
+    .footer-links a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-links a:hover { opacity:1; }
+
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-left { opacity:0; transform:translateX(-36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-right { opacity:0; transform:translateX(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal.active,.reveal-left.active,.reveal-right.active { opacity:1; transform:none; }
+    .delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+    .mobile-nav-overlay { position:fixed; inset:0; z-index:200; background:rgba(250,250,248,0.97); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; opacity:0; visibility:hidden; transition:opacity 0.3s,visibility 0.3s; }
+    .mobile-nav-overlay.open { opacity:1; visibility:visible; }
+    .mobile-nav-overlay a { font-family:var(--font-head); font-size:28px; font-weight:300; font-style:italic; color:var(--text); transition:color 0.2s; }
+    .mobile-nav-overlay a:hover { color:var(--magenta); }
+    .mobile-nav-close { position:absolute; top:24px; right:24px; background:none; border:none; cursor:pointer; font-size:28px; color:var(--text); }
+
+    @media (max-width:1024px) {
+      .nav-links { display:none; }
+      .nav-hamburger { display:flex; }
+      nav { padding:20px 24px; }
+      nav.scrolled { padding:14px 24px; }
+      .container { padding:0 24px; }
+      .recurring-grid { grid-template-columns:1fr; }
+      .estivales-inner { grid-template-columns:1fr; gap:40px; }
+      .private-grid { grid-template-columns:1fr; }
+      .event-item { grid-template-columns:80px 1fr; }
+      .event-price { display:none; }
+    }
+    @media (max-width:640px) {
+      .section { padding:64px 0; }
+      .page-hero { height:52vh; min-height:360px; }
+      .event-item { grid-template-columns:72px 1fr; gap:16px; }
+      .event-action { display:none; }
+      .footer-inner { flex-direction:column; gap:24px; text-align:center; }
+      .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
+      .footer-links { flex-wrap:wrap; justify-content:center; gap:12px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <img class="loader-emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+    <div class="loader-line"></div>
+  </div>
+
+  <div class="mobile-nav-overlay" id="mobileNav">
+    <button class="mobile-nav-close" onclick="closeMobileNav()">&#x2715;</button>
+    <a href="index.html" onclick="closeMobileNav()">Accueil</a>
+    <a href="le-domaine-viticole.html" onclick="closeMobileNav()">Le Domaine</a>
+    <a href="restaurant.html" onclick="closeMobileNav()">Restaurant</a>
+    <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à tapas</a>
+    <a href="oenotourisme.html" onclick="closeMobileNav()">Activités</a>
+    <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
+    <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
+    <a href="contact-reservation.html" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <nav id="mainNav" class="hero-mode">
+    <a href="index.html" class="nav-logo">
+      <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="Terre de Mistral">
+      <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+    </a>
+    <ul class="nav-links">
+      <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="bar-a-tapas.html">Bar à tapas</a></li>
+      <li><a href="oenotourisme.html">Activités</a></li>
+      <li><a href="evenements.html" class="active">Événements</a></li>
+      <li><a href="le-moulin.html">Moulin</a></li>
+    </ul>
+    <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
+    <button class="nav-hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="page-hero">
+    <img class="page-hero-bg" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4def7d715c1ecc6fcf37_17-2.avif" alt="Événements Terre de Mistral">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-hero-eyebrow">Culture &amp; convivialité</p>
+      <h1 class="page-hero-title">Événements<br>&amp; séminaires</h1>
+      <nav class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Événements</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div style="max-width:720px; margin:0 auto; text-align:center;" class="reveal">
+        <p class="eyebrow">Notre mission</p>
+        <h2 class="section-title">Faire du domaine<br>un trait d'union</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p class="section-body" style="max-width:100%; text-align:center;">Souhaitant faire du Domaine un véritable trait d'union entre la culture et l'agriculture, nous proposons toute l'année des événements festifs et culturels : concerts, expositions temporaires, soirées à thème, marchés de Noël. Un lieu vivant, ouvert à tous, ancré dans son territoire.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recurring events -->
+  <section class="section section-alt" id="recurrents">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <p class="eyebrow">Tout au long de l'année</p>
+        <h2 class="section-title">Événements réguliers</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="recurring-grid">
+        <div class="recurring-card reveal delay-1">
+          <div class="recurring-card-img">
+            <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4def7d715c1ecc6fcf37_17-2.avif" alt="Concerts Terre de Mistral" loading="lazy">
+          </div>
+          <div class="recurring-card-body">
+            <p class="recurring-card-cat">Musique</p>
+            <h3 class="recurring-card-name">Vendredis musicaux<br>&amp; Estivales Vinômusic</h3>
+            <p class="recurring-card-desc">Chaque vendredi soir, des artistes locaux animent le domaine — jazz, folk, blues, acoustique. En été (juin–août), les Estivales Vinômusic offrent 11 soirées concerts en plein air, accompagnées d'un verre de vin inclus.</p>
+            <span class="recurring-card-tag">Tout public</span>
+            <span class="recurring-card-tag" style="margin-left:6px;">18 € (Estivales)</span>
+          </div>
+        </div>
+        <div class="recurring-card reveal delay-2">
+          <div class="recurring-card-img">
+            <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4c4f5924dbb5a26e7729_5-2.avif" alt="Expositions artistiques" loading="lazy">
+          </div>
+          <div class="recurring-card-body">
+            <p class="recurring-card-cat">Art</p>
+            <h3 class="recurring-card-name">Expositions<br>artistiques</h3>
+            <p class="recurring-card-desc">Des expositions trimestrielles accueillent des artistes régionaux — peintures, photographies, sculptures. Chaque vernissage est accompagné d'une dégustation de vins du domaine. Entrée libre pendant toute la durée de l'exposition.</p>
+            <span class="recurring-card-tag">Entrée libre</span>
+            <span class="recurring-card-tag" style="margin-left:6px;">Trimestriel</span>
+          </div>
+        </div>
+        <div class="recurring-card reveal delay-3">
+          <div class="recurring-card-img">
+            <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4c051854082a0a4594e0_4-2.avif" alt="Marché de Noël Terre de Mistral" loading="lazy">
+          </div>
+          <div class="recurring-card-body">
+            <p class="recurring-card-cat">Temps forts</p>
+            <h3 class="recurring-card-name">Temps forts<br>du domaine</h3>
+            <p class="recurring-card-desc">Marché de Noël, présentation du nouveau millésime, Wine Aixpérience, Salon littéraire, Rallye de la Sainte-Victoire, séances photo dans les vignes — toute l'année, le domaine s'anime autour d'événements uniques et fédérateurs.</p>
+            <span class="recurring-card-tag">Voir le calendrier</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estivales Vinômusic 2025 -->
+  <div class="estivales-banner" id="estivales">
+    <div class="container">
+      <div class="estivales-inner">
+        <div class="estivales-text reveal-left">
+          <p class="eyebrow">Été 2025</p>
+          <h2>Les Estivales<br>Vinômusic</h2>
+          <p>11 soirées musicales en plein air, chaque jeudi soir de juin à août, au cœur des vignes. Un verre de vin du domaine est inclus dans le prix d'entrée. Jazz, pop, world, soul — des genres variés pour une programmation estivale incomparable.</p>
+          <div class="price-badge"><strong>18 €</strong> par soirée, un verre de vin inclus</div>
+        </div>
+        <div class="estivales-concerts reveal-right">
+          <div class="concert-row"><span class="concert-date">19 juin</span><span class="concert-name">Byrd</span><span class="concert-genre">Indie / Folk</span></div>
+          <div class="concert-row"><span class="concert-date">26 juin</span><span class="concert-name">Les Baïdon's</span><span class="concert-genre">Pop / Rock / Variété</span></div>
+          <div class="concert-row"><span class="concert-date">3 juillet</span><span class="concert-name">Mississippi Boys</span><span class="concert-genre">Jazz New Orleans / Swing</span></div>
+          <div class="concert-row"><span class="concert-date">10 juillet</span><span class="concert-name">Miotto Quartet</span><span class="concert-genre">Jazz / Soul / Blues</span></div>
+          <div class="concert-row"><span class="concert-date">17 juillet</span><span class="concert-name">Dixie</span><span class="concert-genre">Pop / Rock</span></div>
+          <div class="concert-row"><span class="concert-date">24 juillet</span><span class="concert-name">Gruppo Yemango</span><span class="concert-genre">Musique cubaine</span></div>
+          <div class="concert-row"><span class="concert-date">31 juillet</span><span class="concert-name">L&amp;L Quartet</span><span class="concert-genre">Variété française &amp; internationale</span></div>
+          <div class="concert-row"><span class="concert-date">7 août</span><span class="concert-name">David Marques Quartet</span><span class="concert-genre">Jazz contemporain</span></div>
+          <div class="concert-row"><span class="concert-date">14 août</span><span class="concert-name">Luke Bayne</span><span class="concert-genre">Country / Folk</span></div>
+          <div class="concert-row"><span class="concert-date">21 août</span><span class="concert-name">Liquid Jane</span><span class="concert-genre">Soul / Groove / New jazz</span></div>
+          <div class="concert-row"><span class="concert-date">28 août</span><span class="concert-name">Hot &amp; Friends</span><span class="concert-genre">Jazz festif / Latin jazz</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendrier 2025-2026 -->
+  <section class="section" id="calendrier">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <p class="eyebrow">Agenda</p>
+        <h2 class="section-title">Calendrier 2025–2026</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="events-list">
+        <div class="event-item reveal">
+          <div class="event-date"><p class="event-day">21</p><p class="event-month">Mars 2025</p></div>
+          <div class="event-info"><h3>Wine Aixpérience</h3><p>Œnologie sensorielle, dégustation à l'aveugle, peinture au vin rouge avec l'artiste Cris Motta.</p><span class="event-tag">Œnologie</span></div>
+          <div class="event-price">38 €</div>
+        </div>
+        <div class="event-item reveal">
+          <div class="event-date"><p class="event-day">25</p><p class="event-month">Avr 2025</p></div>
+          <div class="event-info"><h3>Salon littéraire</h3><p>~20 auteurs (polar, jeunesse, roman, fantasy, psychanalyse), 11h–17h. Avec le chef Christian Sinicropi.</p><span class="event-tag">Littérature</span></div>
+          <div class="event-price free">Entrée libre</div>
+        </div>
+        <div class="event-item reveal">
+          <div class="event-date"><p class="event-day">15</p><p class="event-month">Mai 2025</p></div>
+          <div class="event-info"><h3>Présentation du nouveau millésime</h3><p>Entrée libre à partir de 19h, duo Miotto, stand de bijoux viticoles, tapas disponibles.</p><span class="event-tag">Dégustation</span></div>
+          <div class="event-price free">Entrée libre</div>
+        </div>
+        <div class="event-item reveal">
+          <div class="event-date"><p class="event-day">18</p><p class="event-month">Juin 2025</p></div>
+          <div class="event-info"><h3>Vernissage « Terre de Lumière »</h3><p>6 artistes femmes de l'atelier de Peynier. Piano-saxophone jazz. Exposition jusqu'au 30 sept. 2026.</p><span class="event-tag">Art</span></div>
+          <div class="event-price free">Entrée libre</div>
+        </div>
+        <div class="event-item reveal">
+          <div class="event-date"><p class="event-day">4</p><p class="event-month">Juil 2025</p></div>
+          <div class="event-info"><h3>Séance photo dans les vignes</h3><p>Session 20 min (solo/couple/famille/amis) + dégustation de vins du domaine.</p><span class="event-tag">Photo</span></div>
+          <div class="event-price">65 €</div>
+        </div>
+        <div class="event-item reveal">
+          <div class="event-date"><p class="event-day">19–28</p><p class="event-month">Juin–Août</p></div>
+          <div class="event-info"><h3>Estivales Vinômusic #1 à #11</h3><p>11 soirées concerts en plein air tout l'été — 1 verre de vin du domaine inclus.</p><span class="event-tag">Musique</span><span class="event-tag" style="margin-left:6px;">Chaque jeudi</span></div>
+          <div class="event-price">18 €</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Événements privés -->
+  <section class="section section-alt" id="prives">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <p class="eyebrow">Sur mesure</p>
+        <h2 class="section-title">Événements privés<br>&amp; professionnels</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p style="font-size:14px; color:var(--text-muted); max-width:520px; margin:0 auto;">Le domaine est disponible pour vos événements privés et professionnels, dans un cadre provençal exceptionnel avec vue sur la Montagne Sainte-Victoire.</p>
+      </div>
+      <div class="private-grid">
+        <div class="private-card reveal delay-1">
+          <p class="eyebrow">Professionnel</p>
+          <h3>Séminaires<br>d'entreprise</h3>
+          <p>Salle équipée avec vidéoprojecteur, WiFi, paperboard, climatisation. Restauration disponible sur place par le chef. Activités team building intégrables : atelier de création de vin, casino des vins, vinotarium, WHAKATA.</p>
+          <ul>
+            <li>Jusqu'à 80 personnes</li>
+            <li>Équipement audiovisuel complet</li>
+            <li>Repas et cocktail dînatoire</li>
+            <li>Activités team building incluses</li>
+            <li>Devis sur demande</li>
+          </ul>
+        </div>
+        <div class="private-card reveal delay-2">
+          <p class="eyebrow">Événements familiaux</p>
+          <h3>Mariages, anniversaires<br>&amp; baptêmes</h3>
+          <p>Un cadre naturel exceptionnel pour vos célébrations — vue panoramique sur la Montagne Sainte-Victoire, jardins et terrasses. Menus sur mesure élaborés par notre chef, vins du domaine, animation musicale possible.</p>
+          <ul>
+            <li>Réceptions de 20 à 150 personnes</li>
+            <li>Menu personnalisé par le chef</li>
+            <li>Vins du domaine</li>
+            <li>Location salle et terrasse</li>
+            <li>Devis sur demande</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:40px;" class="reveal delay-3">
+        <a href="contact-reservation.html" class="btn-primary">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band">
+    <div class="container">
+      <p class="eyebrow reveal">Informations &amp; réservation</p>
+      <h2 class="reveal delay-1">Rejoignez-nous</h2>
+      <p class="reveal delay-2">Billetterie en ligne pour les événements payants. Pour vos événements privés, contactez-nous pour un devis personnalisé.</p>
+      <a href="contact-reservation.html" class="btn-white reveal delay-3">Nous contacter</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+          <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976b_insta.svg" alt="Instagram"></a>
+          <a href="https://www.facebook.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976c_facebook.svg" alt="Facebook"></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2024–2026 Domaine Terre de Mistral &middot; 2880 Route de Peynier, 13790 Rousset</p>
+        <div class="footer-links"><a href="index.html">Accueil</a><a href="contact-reservation.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a><a href="admin/index.html" style="opacity:0.3; font-size:10px;">Admin</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loader').classList.add('done'); }, 600); });
+    var nav = document.getElementById('mainNav');
+    var heroH = document.querySelector('.page-hero').offsetHeight;
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+      nav.classList.toggle('hero-mode', window.scrollY < heroH - 100);
+    }, { passive: true });
+    function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+    var revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('active'); observer.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el) { observer.observe(el); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar à Tapas — Terre de Mistral, Rousset</title>
+  <meta name="description" content="Bar à tapas en Provence — petites assiettes généreuses, cocktails d'auteur et sélection de vins nature au cœur du Domaine Terre de Mistral à Rousset.">
+  <meta property="og:title" content="Bar à Tapas — Terre de Mistral">
+  <meta property="og:description" content="Petites assiettes généreuses, cocktails d'auteur et vins nature au Domaine Terre de Mistral, Rousset, Provence.">
+  <meta property="og:image" content="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4cfe0542594082819e6d_9-2.avif">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#FAFAF8; --bg-alt:#F2ECE4; --bg-dark:#1E1A17; --white:#FFFFFF; --text:#1C1C1C; --text-mid:#4A4A4A; --text-muted:#7A7A7A; --magenta:#C8175E; --magenta-dk:#9E1149; --border:#E2D9CE; --font-head:'Cormorant Garamond',Georgia,serif; --font-body:'Montserrat',sans-serif; --ease:cubic-bezier(0.25,0.1,0.25,1); --ease-out:cubic-bezier(0.0,0.0,0.2,1); }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); font-size:16px; line-height:1.7; overflow-x:hidden; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+
+    #loader { position:fixed; inset:0; z-index:9999; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.7s var(--ease),visibility 0.7s; }
+    #loader.done { opacity:0; visibility:hidden; }
+    .loader-emblem { width:72px; height:72px; animation:loaderSpin 2s linear infinite; }
+    .loader-line { margin-top:24px; width:0; height:1px; background:var(--magenta); animation:loaderLine 1.6s var(--ease-out) 0.4s forwards; }
+    @keyframes loaderSpin { to { transform:rotate(360deg); } }
+    @keyframes loaderLine { to { width:80px; } }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; transition:background 0.4s,box-shadow 0.4s,padding 0.4s; }
+    nav.scrolled { background:rgba(250,250,248,0.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--border); padding:14px 48px; }
+    .nav-logo { display:flex; align-items:center; gap:12px; }
+    .nav-logo img.emblem { width:40px; height:40px; }
+    .nav-logo img.wordmark { height:24px; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); transition:color 0.2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--magenta); transform:scaleX(0); transition:transform 0.25s; }
+    .nav-links a:hover,.nav-links a.active { color:var(--magenta); }
+    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
+    nav.hero-mode .nav-links a:hover,.nav-links a.active { color:#fff; }
+    .nav-reserve { display:inline-flex; align-items:center; padding:10px 22px; border:1.5px solid var(--magenta); color:var(--magenta); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.25s,color 0.25s; }
+    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
+    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.7); color:#fff; }
+    nav.hero-mode .nav-reserve:hover { background:var(--white); color:var(--magenta); }
+    .nav-hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; background:none; border:none; padding:4px; }
+    .nav-hamburger span { display:block; width:24px; height:1.5px; background:var(--text); }
+    nav.hero-mode .nav-hamburger span { background:#fff; }
+
+    .page-hero { position:relative; height:58vh; min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .page-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .page-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.6)); }
+    .page-hero-content { position:relative; z-index:2; text-align:center; color:#fff; padding:0 24px; animation:heroFadeIn 1.2s var(--ease) 0.4s both; }
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    .page-hero-eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:14px; }
+    .page-hero-title { font-family:var(--font-head); font-size:clamp(38px,5vw,68px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:20px; }
+    .breadcrumb { display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; letter-spacing:0.1em; color:rgba(255,255,255,0.6); }
+    .breadcrumb a { color:rgba(255,255,255,0.6); transition:color 0.2s; }
+    .breadcrumb a:hover { color:#fff; }
+
+    .section { padding:96px 0; }
+    .section-alt { background:var(--bg-alt); }
+    .container { max-width:1200px; margin:0 auto; padding:0 48px; }
+    .eyebrow { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--magenta); margin-bottom:14px; }
+    h2.section-title { font-family:var(--font-head); font-size:clamp(34px,4vw,56px); font-weight:300; font-style:italic; line-height:1.15; margin-bottom:24px; }
+    .section-body { font-size:15px; line-height:1.75; color:var(--text-mid); max-width:520px; }
+    .divider { width:40px; height:1px; background:var(--magenta); margin:20px 0 28px; }
+    .cta-link { display:inline-flex; align-items:center; gap:10px; margin-top:32px; font-size:11px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--magenta); border-bottom:1px solid var(--magenta); padding-bottom:4px; transition:gap 0.2s; }
+    .cta-link:hover { gap:14px; }
+    .cta-link svg { width:14px; height:14px; flex-shrink:0; }
+    .btn-primary { display:inline-block; padding:14px 40px; background:var(--magenta); color:var(--white); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.2s; }
+    .btn-primary:hover { background:var(--magenta-dk); }
+
+    /* Split */
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:stretch; }
+    .split-reverse { direction:rtl; }
+    .split-reverse>* { direction:ltr; }
+    .split-img { position:relative; overflow:hidden; min-height:520px; }
+    .split-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.8s var(--ease); }
+    .split-img:hover img { transform:scale(1.04); }
+    .split-text { display:flex; flex-direction:column; justify-content:center; padding:72px 64px; background:var(--white); }
+    .split-text.bg-alt { background:var(--bg-alt); }
+
+    /* Features grid */
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:56px; }
+    .feature-item { text-align:center; }
+    .feature-icon { width:48px; height:48px; margin:0 auto 16px; display:flex; align-items:center; justify-content:center; }
+    .feature-icon svg { width:32px; height:32px; stroke:var(--magenta); fill:none; stroke-width:1.2; }
+    .feature-title { font-family:var(--font-head); font-size:20px; font-style:italic; font-weight:400; margin-bottom:8px; }
+    .feature-body { font-size:13px; color:var(--text-muted); line-height:1.7; }
+
+    /* Chai Mistral */
+    .chai-card { background:var(--bg-dark); color:#fff; padding:56px 64px; }
+    .chai-card .eyebrow { color:rgba(255,255,255,0.5); }
+    .chai-card h3 { font-family:var(--font-head); font-size:clamp(28px,3.5vw,44px); font-weight:300; font-style:italic; margin-bottom:20px; color:#fff; }
+    .chai-card p { font-size:15px; line-height:1.75; color:rgba(255,255,255,0.7); max-width:480px; }
+    .chai-card .quote { font-family:var(--font-head); font-size:clamp(18px,2.5vw,26px); font-style:italic; font-weight:300; color:rgba(255,255,255,0.85); margin-top:28px; border-left:2px solid var(--magenta); padding-left:20px; }
+
+    /* Hours */
+    .hours-cols { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+    .hours-block-title { font-family:var(--font-head); font-size:28px; font-weight:400; font-style:italic; margin-bottom:20px; }
+    .hours-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-size:13px; border-bottom:1px solid var(--border); }
+    .hours-row:last-of-type { border-bottom:none; }
+    .hours-day { color:var(--text-muted); }
+    .hours-time { font-weight:500; color:var(--text); }
+    .hours-closed { color:var(--text-muted); font-style:italic; }
+    .hours-note { font-size:11px; color:var(--text-muted); font-style:italic; margin-top:10px; }
+    .season-tag { display:inline-block; padding:4px 12px; background:var(--magenta-lt,#FAE8F1); color:var(--magenta); font-size:9px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:16px; }
+
+    /* Gift banner */
+    .gift-banner { background:var(--magenta); padding:72px 0; text-align:center; }
+    .gift-banner .eyebrow { color:rgba(255,255,255,0.7); }
+    .gift-banner h2 { font-family:var(--font-head); font-size:clamp(30px,4vw,50px); font-weight:300; font-style:italic; color:var(--white); margin-bottom:16px; }
+    .gift-banner p { font-size:15px; color:rgba(255,255,255,0.8); max-width:500px; margin:0 auto 32px; }
+    .btn-white { display:inline-block; padding:14px 40px; border:1.5px solid rgba(255,255,255,0.7); color:#fff; font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; transition:background 0.25s; }
+    .btn-white:hover { background:rgba(255,255,255,0.15); }
+
+    footer { background:var(--bg-dark); color:rgba(255,255,255,0.5); padding:48px 0 32px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; padding-bottom:32px; border-bottom:1px solid rgba(255,255,255,0.08); margin-bottom:24px; }
+    .footer-logo { display:flex; align-items:center; gap:12px; }
+    .footer-logo img.emblem { width:36px; height:36px; filter:brightness(0) invert(1); opacity:0.6; }
+    .footer-logo img.wordmark { height:18px; filter:brightness(0) invert(1); opacity:0.5; }
+    .footer-socials { display:flex; gap:20px; }
+    .footer-socials a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-socials a:hover { opacity:1; }
+    .footer-socials img { width:20px; height:20px; filter:brightness(0) invert(1); }
+    .footer-bottom { display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:11px; letter-spacing:0.06em; }
+    .footer-links { display:flex; gap:24px; font-size:11px; }
+    .footer-links a { opacity:0.5; transition:opacity 0.2s; }
+    .footer-links a:hover { opacity:1; }
+
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-left { opacity:0; transform:translateX(-36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-right { opacity:0; transform:translateX(36px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal.active,.reveal-left.active,.reveal-right.active { opacity:1; transform:none; }
+    .delay-1 { transition-delay:0.1s; } .delay-2 { transition-delay:0.2s; } .delay-3 { transition-delay:0.3s; }
+
+    .mobile-nav-overlay { position:fixed; inset:0; z-index:200; background:rgba(250,250,248,0.97); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; opacity:0; visibility:hidden; transition:opacity 0.3s,visibility 0.3s; }
+    .mobile-nav-overlay.open { opacity:1; visibility:visible; }
+    .mobile-nav-overlay a { font-family:var(--font-head); font-size:28px; font-weight:300; font-style:italic; color:var(--text); transition:color 0.2s; }
+    .mobile-nav-overlay a:hover { color:var(--magenta); }
+    .mobile-nav-close { position:absolute; top:24px; right:24px; background:none; border:none; cursor:pointer; font-size:28px; color:var(--text); }
+
+    @media (max-width:1024px) {
+      .nav-links { display:none; }
+      .nav-hamburger { display:flex; }
+      nav { padding:20px 24px; }
+      nav.scrolled { padding:14px 24px; }
+      .container { padding:0 24px; }
+      .split { grid-template-columns:1fr; }
+      .split-reverse { direction:ltr; }
+      .split-img { min-height:320px; }
+      .split-text { padding:48px 24px; }
+      .features-grid { grid-template-columns:1fr; gap:24px; }
+      .chai-card { padding:40px 24px; }
+      .hours-cols { grid-template-columns:1fr; gap:40px; }
+    }
+    @media (max-width:640px) {
+      .section { padding:64px 0; }
+      .page-hero { height:52vh; min-height:360px; }
+      .footer-inner { flex-direction:column; gap:24px; text-align:center; }
+      .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
+      .footer-links { flex-wrap:wrap; justify-content:center; gap:12px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <img class="loader-emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="">
+    <div class="loader-line"></div>
+  </div>
+
+  <div class="mobile-nav-overlay" id="mobileNav">
+    <button class="mobile-nav-close" onclick="closeMobileNav()">&#x2715;</button>
+    <a href="index.html" onclick="closeMobileNav()">Accueil</a>
+    <a href="le-domaine-viticole.html" onclick="closeMobileNav()">Le Domaine</a>
+    <a href="restaurant.html" onclick="closeMobileNav()">Restaurant</a>
+    <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à tapas</a>
+    <a href="oenotourisme.html" onclick="closeMobileNav()">Activités</a>
+    <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
+    <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
+    <a href="contact-reservation.html" onclick="closeMobileNav()">Contact</a>
+  </div>
+
+  <nav id="mainNav" class="hero-mode">
+    <a href="index.html" class="nav-logo">
+      <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="Terre de Mistral">
+      <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+    </a>
+    <ul class="nav-links">
+      <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="bar-a-tapas.html" class="active">Bar à tapas</a></li>
+      <li><a href="oenotourisme.html">Activités</a></li>
+      <li><a href="evenements.html">Événements</a></li>
+      <li><a href="le-moulin.html">Moulin</a></li>
+    </ul>
+    <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
+    <button class="nav-hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+  </nav>
+
+  <section class="page-hero">
+    <img class="page-hero-bg" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4cfe0542594082819e6d_9-2.avif" alt="Bar à tapas Terre de Mistral">
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <p class="page-hero-eyebrow">Vins &amp; convivialité</p>
+      <h1 class="page-hero-title">Bar à tapas</h1>
+      <nav class="breadcrumb">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Bar à tapas</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="section" style="padding:0;">
+    <div class="split">
+      <div class="split-img reveal-left">
+        <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4cfe0542594082819e6d_9-2.avif" alt="Bar à tapas ambiance" loading="lazy">
+      </div>
+      <div class="split-text reveal-right">
+        <p class="eyebrow">Notre concept</p>
+        <h2 class="section-title">Un bar,<br>une invitation</h2>
+        <div class="divider"></div>
+        <p class="section-body">Né d'un désir de partager les vins au-delà de notre propre production, notre bar à tapas est un espace décontracté, pensé pour les soirées qui s'étirent doucement. Une sélection de vins des terroirs français — en complément de nos cuvées provençales — accompagne des tapas de saison, préparées avec soin par notre cuisine.</p>
+        <p class="section-body" style="margin-top:16px;">Un lieu de rencontres, de musique le vendredi soir, et de convivialité sans prétention.</p>
+        <a href="contact-reservation.html" class="cta-link">Réserver une soirée <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M7 1l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Caractéristiques -->
+  <section class="section section-alt">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <p class="eyebrow">L'expérience</p>
+        <h2 class="section-title">Ce qui nous définit</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item reveal delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 32 32"><path d="M16 4 C10 4 6 9 6 15 C6 22 16 28 16 28 C16 28 26 22 26 15 C26 9 22 4 16 4Z"/><circle cx="16" cy="15" r="4"/></svg>
+          </div>
+          <h3 class="feature-title">Vins de terroirs</h3>
+          <p class="feature-body">Une carte de vins soigneusement sélectionnée, couvrant les grandes régions viticoles françaises — rosés, rouges, blancs, pétillants.</p>
+        </div>
+        <div class="feature-item reveal delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 32 32"><path d="M8 24 L8 12 L24 12 L24 24 M4 12 L28 12 M12 12 L12 8 M20 12 L20 8 M12 8 L20 8"/></svg>
+          </div>
+          <h3 class="feature-title">Tapas de saison</h3>
+          <p class="feature-body">Des petites assiettes élaborées à partir de produits locaux et saisonniers, dans l'esprit convivial de la cuisine méditerranéenne.</p>
+        </div>
+        <div class="feature-item reveal delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 32 32"><path d="M6 26 L6 8 M26 26 L26 8 M6 16 Q16 10 26 16 M6 16 Q16 22 26 16"/></svg>
+          </div>
+          <h3 class="feature-title">Musique live</h3>
+          <p class="feature-body">Chaque vendredi soir, des artistes locaux animent la soirée — jazz, folk, acoustique — dans l'atmosphère intime du bar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chai Mistral -->
+  <section class="section" style="padding:0;">
+    <div class="split split-reverse">
+      <div class="split-img reveal-right">
+        <img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/666c4c951854082a0a4594e0_4-2.avif" alt="Chai Mistral — club de dégustation" loading="lazy">
+      </div>
+      <div class="chai-card reveal-left">
+        <p class="eyebrow">Club exclusif</p>
+        <h3>Le Chai Mistral</h3>
+        <p>Récemment créé, le Chai Mistral est un club de passionnés qui se retrouvent autour de conférences et de dégustations guidées par Étienne pour explorer les autres régions viticoles françaises et du monde. Un espace d'apprentissage convivial, dans l'esprit du partage qui caractérise le domaine.</p>
+        <p class="quote">« Nous n'avons pas de concurrents, que des copains ! »<br><span style="font-size:13px;font-family:var(--font-body);font-style:normal;letter-spacing:0.08em;">— Serge Davico, fondateur</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horaires -->
+  <section class="section section-alt" id="horaires">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px;" class="reveal">
+        <p class="eyebrow">Pratique</p>
+        <h2 class="section-title">Horaires d'ouverture</h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p style="font-size:14px; color:var(--text-muted); max-width:480px; margin:0 auto;">Le bar à tapas est ouvert en soirée, jeudi à samedi — avec des horaires étendus au cœur de l'été.</p>
+      </div>
+      <div class="hours-cols">
+        <div class="reveal-left">
+          <p class="season-tag">Mi-septembre → mi-juin</p>
+          <h3 class="hours-block-title">Horaires hiver</h3>
+          <div class="hours-row"><span class="hours-day">Lundi – Mercredi</span><span class="hours-closed">Fermé</span></div>
+          <div class="hours-row"><span class="hours-day">Jeudi</span><span class="hours-closed">Fermé</span></div>
+          <div class="hours-row"><span class="hours-day">Vendredi</span><span class="hours-time">19h30 – 23h</span></div>
+          <div class="hours-row"><span class="hours-day">Samedi</span><span class="hours-time">19h30 – 23h</span></div>
+          <div class="hours-row"><span class="hours-day">Dimanche</span><span class="hours-closed">Fermé</span></div>
+          <p class="hours-note">Vendredis &amp; samedis soirs uniquement hors saison estivale.</p>
+        </div>
+        <div class="reveal-right">
+          <p class="season-tag" style="background:var(--magenta);color:#fff;">Mi-juin → fin août</p>
+          <h3 class="hours-block-title">Horaires été</h3>
+          <div class="hours-row"><span class="hours-day">Lundi – Mercredi</span><span class="hours-closed">Fermé</span></div>
+          <div class="hours-row"><span class="hours-day">Jeudi</span><span class="hours-time">19h30 – 23h</span></div>
+          <div class="hours-row"><span class="hours-day">Vendredi</span><span class="hours-time">19h30 – 23h</span></div>
+          <div class="hours-row"><span class="hours-day">Samedi</span><span class="hours-time">19h30 – 23h</span></div>
+          <div class="hours-row"><span class="hours-day">Dimanche</span><span class="hours-closed">Fermé</span></div>
+          <p class="hours-note">Ouverts du jeudi au samedi soir en pleine saison.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:48px;" class="reveal">
+        <a href="contact-reservation.html" class="btn-primary">Réserver une table</a>
+        <p style="margin-top:16px; font-size:13px; color:var(--text-muted);">ou appelez-nous : <a href="tel:+33442291484" style="color:var(--magenta);">04 42 29 14 84</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restaurant CTA -->
+  <div class="gift-banner">
+    <div class="container">
+      <p class="eyebrow reveal">Également sur le domaine</p>
+      <h2 class="reveal delay-1">Dîner au restaurant bistronomique</h2>
+      <p class="reveal delay-2">Pour une expérience gastronomique plus complète, notre restaurant accueille les dîners du jeudi au samedi soir avec la carte inventive du chef Baptiste Donat.</p>
+      <a href="restaurant.html" class="btn-white reveal delay-3">Voir le restaurant</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img class="emblem" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8734c105529ded925b3a9_TDMD.svg" alt="Terre de Mistral">
+          <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976b_insta.svg" alt="Instagram"></a>
+          <a href="https://www.facebook.com/terredemistral/" target="_blank"><img src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65eaf30fe455d1d787ff976c_facebook.svg" alt="Facebook"></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2024–2026 Domaine Terre de Mistral &middot; 2880 Route de Peynier, 13790 Rousset</p>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="contact-reservation.html">Contact</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="politique-confidentialite.html">Confidentialité</a>
+          <a href="admin/index.html" style="opacity:0.3; font-size:10px;">Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function() { setTimeout(function() { document.getElementById('loader').classList.add('done'); }, 600); });
+    var nav = document.getElementById('mainNav');
+    var heroH = document.querySelector('.page-hero').offsetHeight;
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+      nav.classList.toggle('hero-mode', window.scrollY < heroH - 100);
+    }, { passive: true });
+    function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+    var revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('active'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(function(el) { observer.observe(el); });
+  </script>
+</body>
+</html>
