@@ -30,18 +30,25 @@
     .nav-logo img.emblem { width:40px; height:40px; }
     .nav-logo img.wordmark { height:24px; }
     .nav-links { display:flex; gap:36px; list-style:none; }
-    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; transition:color 0.25s; }
-    .nav-links a:hover { color:var(--magenta); }
-    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
-    nav.hero-mode .nav-logo img.wordmark { filter:brightness(0) invert(1); }
-    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.5)!important; color:var(--white)!important; }
+    .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-mid); transition:color 0.25s; }
+    .nav-links a:hover,.nav-links a.active,.nav-links a:focus-visible { color:var(--magenta); }
+    nav.hero-mode:not(.scrolled) .nav-links a { color:rgba(255,255,255,0.85); }
+    nav.hero-mode:not(.scrolled) .nav-links a:hover,nav.hero-mode:not(.scrolled) .nav-links a.active,nav.hero-mode:not(.scrolled) .nav-links a:focus-visible { color:var(--white); }
+    nav.scrolled .nav-links a { color:var(--text-mid); }
+    nav.scrolled .nav-links a:hover,nav.scrolled .nav-links a.active,nav.scrolled .nav-links a:focus-visible { color:var(--magenta); }
+    nav.hero-mode:not(.scrolled) .nav-logo img.wordmark { filter:brightness(0) invert(1); }
     .nav-reserve { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; border:1px solid var(--magenta); color:var(--magenta); padding:9px 22px; transition:background 0.25s,color 0.25s; }
-    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
+    .nav-reserve:hover,.nav-reserve.active,.nav-reserve:focus-visible { background:var(--magenta); color:var(--white); }
+    nav.hero-mode:not(.scrolled) .nav-reserve { border-color:rgba(255,255,255,0.5)!important; color:var(--white)!important; background:transparent!important; }
+    nav.hero-mode:not(.scrolled) .nav-reserve:hover,nav.hero-mode:not(.scrolled) .nav-reserve.active,nav.hero-mode:not(.scrolled) .nav-reserve:focus-visible { background:var(--magenta)!important; color:var(--white)!important; border-color:var(--magenta)!important; }
+    nav.scrolled .nav-reserve { border-color:var(--magenta); color:var(--magenta); background:transparent; }
+    nav.scrolled .nav-reserve:hover,nav.scrolled .nav-reserve.active,nav.scrolled .nav-reserve:focus-visible { background:var(--magenta); color:var(--white); }
+    .nav-links a:focus-visible,.nav-reserve:focus-visible,.nav-logo:focus-visible,.hamburger:focus-visible { outline:2px solid var(--magenta); outline-offset:4px; }
     .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
     .hamburger span { display:block; width:24px; height:1px; background:currentColor; }
-    nav.hero-mode .hamburger { color:var(--white); }
-    .mobile-nav { position:fixed; inset:0; z-index:200; background:var(--bg-dark); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; transform:translateX(100%); transition:transform 0.45s var(--ease); }
-    .mobile-nav.open { transform:translateX(0); }
+    nav.hero-mode:not(.scrolled) .hamburger { color:var(--white); }
+    .mobile-nav { position:fixed; inset:0; z-index:200; background:var(--bg-dark); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:32px; max-width:100%; overflow-x:hidden; clip-path:inset(0 100% 0 0); transition:clip-path 0.45s var(--ease), visibility 0.45s; visibility:hidden; pointer-events:none; }
+    .mobile-nav.open { clip-path:inset(0 0 0 0); visibility:visible; pointer-events:auto; }
     .mobile-nav a { font-family:var(--font-head); font-size:clamp(28px,6vw,40px); font-weight:300; color:var(--white); }
     .mobile-nav a:hover { color:var(--magenta); }
     .mobile-close { position:absolute; top:24px; right:24px; background:none; border:none; color:var(--white); font-size:32px; cursor:pointer; }
@@ -108,6 +115,25 @@
       .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
       .footer-legal { flex-wrap:wrap; justify-content:center; gap:10px 16px; }
     }
+  
+    /* ─── Mobile overflow protection ─── */
+    html, body { width:100%; max-width:100%; overflow-x:hidden; }
+    img, video, svg, canvas, iframe { max-width:100%; }
+    main, section, .container, .container-wide { max-width:100%; }
+    .ticker, .ticker-wrap { width:100%; max-width:100%; overflow:hidden; contain:paint; isolation:isolate; }
+    .mobile-nav, .mobile-nav-overlay { max-width:100%; overflow-x:hidden; }
+    p, h1, h2, h3, h4, a, button { overflow-wrap:break-word; }
+    .btn-primary, .btn-outline, .btn-white, .btn-back, .btn-next, .nav-reserve, .menu-card, .event-card, .activity-card, .wizard-card, .carte-item { max-width:100%; }
+
+    @media (max-width:768px) {
+      .reveal-left, .reveal-right { transform:translateY(24px); }
+      .reveal-left.active, .reveal-right.active { transform:translateY(0); }
+      .split, .features-grid, .identity-grid, .menus-grid, .wines-grid, .activities-grid, .seminaire-grid, .contact-grid, .map-inner, .footer-grid, .hours-cols, .espaces-grid, .recurring-grid, .private-grid, .estivales-inner, .info-cols, .oils-grid, .chai-inner, .wizard-layout, .contact-cards, .event-item, .rights-grid { grid-template-columns:1fr; max-width:100%; }
+      .footer-links { flex-wrap:wrap; max-width:100%; }
+      .mobile-nav { transform:none; clip-path:inset(0 100% 0 0); transition:clip-path 0.45s var(--ease), visibility 0.45s; visibility:hidden; pointer-events:none; }
+      .mobile-nav.open { clip-path:inset(0 0 0 0); visibility:visible; pointer-events:auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -122,6 +148,7 @@
     <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
   </a>
   <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
     <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
     <li><a href="restaurant.html">Restaurant</a></li>
     <li><a href="bar-a-tapas.html">Bar à Tapas</a></li>
@@ -142,7 +169,7 @@
   <a href="oenotourisme.html" onclick="closeMobileNav()">Œnotourisme</a>
   <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
   <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
-  <a href="contact-reservation.html" onclick="closeMobileNav()">Contact &amp; Réservation</a>
+  <a href="contact-reservation.html" onclick="closeMobileNav()">Réserver</a>
 </div>
 
 <section class="page-hero">
@@ -181,12 +208,9 @@
 
     <div class="legal-section">
       <p class="legal-section-number">03 — Hébergement</p>
-      <h2 class="legal-section-title">Hébergeur du site</h2>
-      <table class="info-table">
-        <tr><td>Société</td><td>Webflow, Inc.</td></tr>
-        <tr><td>Adresse</td><td>398 11th Street, 2nd Floor, San Francisco, CA 94103, États-Unis</td></tr>
-        <tr><td>Site web</td><td><a href="https://webflow.com" target="_blank" rel="noopener">webflow.com</a></td></tr>
-      </table>
+      <h2 class="legal-section-title">Hébergement</h2>
+      <p>Ce site est actuellement présenté dans le cadre d'une prévisualisation privée.</p>
+      <p>Les informations d'hébergement définitives seront complétées avant toute mise en production officielle.</p>
     </div>
 
     <div class="legal-section">
@@ -247,7 +271,8 @@
       <div class="footer-col">
         <h4>Le Domaine</h4>
         <ul>
-          <li><a href="le-domaine-viticole.html">Vignoble &amp; Cuvées</a></li>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
           <li><a href="le-moulin.html">Le Moulin</a></li>
           <li><a href="oenotourisme.html">Œnotourisme</a></li>
           <li><a href="evenements.html">Événements</a></li>
@@ -258,7 +283,7 @@
         <ul>
           <li><a href="restaurant.html">Restaurant</a></li>
           <li><a href="bar-a-tapas.html">Bar à Tapas</a></li>
-          <li><a href="contact-reservation.html">Réservation</a></li>
+          <li><a href="contact-reservation.html">Réserver</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -266,7 +291,6 @@
         <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="politique-confidentialite.html">Confidentialité</a></li>
-          <li><a href="admin/index.html" style="color:rgba(255,255,255,0.2); font-size:11px;">Administration</a></li>
         </ul>
       </div>
     </div>

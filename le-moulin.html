@@ -35,15 +35,22 @@
     .nav-links { display:flex; gap:36px; list-style:none; }
     .nav-links a { font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-mid); transition:color 0.2s; position:relative; }
     .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--magenta); transform:scaleX(0); transition:transform 0.25s; }
-    .nav-links a:hover,.nav-links a.active { color:var(--magenta); }
-    .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
-    nav.hero-mode .nav-links a { color:rgba(255,255,255,0.85); }
+    .nav-links a:hover,.nav-links a.active,.nav-links a:focus-visible { color:var(--magenta); }
+    .nav-links a:hover::after,.nav-links a.active::after,.nav-links a:focus-visible::after { transform:scaleX(1); }
+    nav.hero-mode:not(.scrolled) .nav-links a { color:rgba(255,255,255,0.85); }
+    nav.hero-mode:not(.scrolled) .nav-links a:hover,nav.hero-mode:not(.scrolled) .nav-links a.active,nav.hero-mode:not(.scrolled) .nav-links a:focus-visible { color:#fff; }
+    nav.scrolled .nav-links a { color:var(--text-mid); }
+    nav.scrolled .nav-links a:hover,nav.scrolled .nav-links a.active,nav.scrolled .nav-links a:focus-visible { color:var(--magenta); }
     .nav-reserve { display:inline-flex; align-items:center; padding:10px 22px; border:1.5px solid var(--magenta); color:var(--magenta); font-size:10px; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; transition:background 0.25s,color 0.25s; }
-    .nav-reserve:hover { background:var(--magenta); color:var(--white); }
-    nav.hero-mode .nav-reserve { border-color:rgba(255,255,255,0.7); color:#fff; }
+    .nav-reserve:hover,.nav-reserve.active,.nav-reserve:focus-visible { background:var(--magenta); color:var(--white); }
+    nav.hero-mode:not(.scrolled) .nav-reserve { border-color:rgba(255,255,255,0.7); color:#fff; background:transparent; }
+    nav.hero-mode:not(.scrolled) .nav-reserve:hover,nav.hero-mode:not(.scrolled) .nav-reserve.active,nav.hero-mode:not(.scrolled) .nav-reserve:focus-visible { background:var(--white); color:var(--magenta); }
+    nav.scrolled .nav-reserve { border-color:var(--magenta); color:var(--magenta); background:transparent; }
+    nav.scrolled .nav-reserve:hover,nav.scrolled .nav-reserve.active,nav.scrolled .nav-reserve:focus-visible { background:var(--magenta); color:var(--white); }
+    .nav-links a:focus-visible,.nav-reserve:focus-visible,.nav-logo:focus-visible,.nav-hamburger:focus-visible { outline:2px solid var(--magenta); outline-offset:4px; }
     .nav-hamburger { display:none; cursor:pointer; flex-direction:column; gap:5px; background:none; border:none; padding:4px; }
-    .nav-hamburger span { display:block; width:24px; height:1.5px; background:var(--text); }
-    nav.hero-mode .nav-hamburger span { background:#fff; }
+    .nav-hamburger span { display:block; width:24px; height:1.5px; background:var(--text); transition:background 0.2s; }
+    nav.hero-mode:not(.scrolled) .nav-hamburger span { background:#fff; }
 
     .page-hero { position:relative; height:58vh; min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
     .page-hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -171,6 +178,25 @@
       .footer-bottom { flex-direction:column; gap:16px; text-align:center; }
       .footer-links { flex-wrap:wrap; justify-content:center; gap:12px 18px; }
     }
+  
+    /* ─── Mobile overflow protection ─── */
+    html, body { width:100%; max-width:100%; overflow-x:hidden; }
+    img, video, svg, canvas, iframe { max-width:100%; }
+    main, section, .container, .container-wide { max-width:100%; }
+    .ticker, .ticker-wrap { width:100%; max-width:100%; overflow:hidden; contain:paint; isolation:isolate; }
+    .mobile-nav, .mobile-nav-overlay { max-width:100%; overflow-x:hidden; }
+    p, h1, h2, h3, h4, a, button { overflow-wrap:break-word; }
+    .btn-primary, .btn-outline, .btn-white, .btn-back, .btn-next, .nav-reserve, .menu-card, .event-card, .activity-card, .wizard-card, .carte-item { max-width:100%; }
+
+    @media (max-width:768px) {
+      .reveal-left, .reveal-right { transform:translateY(24px); }
+      .reveal-left.active, .reveal-right.active { transform:translateY(0); }
+      .split, .features-grid, .identity-grid, .menus-grid, .wines-grid, .activities-grid, .seminaire-grid, .contact-grid, .map-inner, .footer-grid, .hours-cols, .espaces-grid, .recurring-grid, .private-grid, .estivales-inner, .info-cols, .oils-grid, .chai-inner, .wizard-layout, .contact-cards, .event-item, .rights-grid { grid-template-columns:1fr; max-width:100%; }
+      .footer-links { flex-wrap:wrap; max-width:100%; }
+      .mobile-nav { transform:none; clip-path:inset(0 100% 0 0); transition:clip-path 0.45s var(--ease), visibility 0.45s; visibility:hidden; pointer-events:none; }
+      .mobile-nav.open { clip-path:inset(0 0 0 0); visibility:visible; pointer-events:auto; }
+    }
+
   </style>
 </head>
 <body>
@@ -185,11 +211,11 @@
     <a href="index.html" onclick="closeMobileNav()">Accueil</a>
     <a href="le-domaine-viticole.html" onclick="closeMobileNav()">Le Domaine</a>
     <a href="restaurant.html" onclick="closeMobileNav()">Restaurant</a>
-    <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à tapas</a>
-    <a href="oenotourisme.html" onclick="closeMobileNav()">Activités</a>
+    <a href="bar-a-tapas.html" onclick="closeMobileNav()">Bar à Tapas</a>
+    <a href="oenotourisme.html" onclick="closeMobileNav()">Œnotourisme</a>
     <a href="evenements.html" onclick="closeMobileNav()">Événements</a>
     <a href="le-moulin.html" onclick="closeMobileNav()">Le Moulin</a>
-    <a href="contact-reservation.html" onclick="closeMobileNav()">Contact</a>
+    <a href="contact-reservation.html" onclick="closeMobileNav()">Réserver</a>
   </div>
 
   <nav id="mainNav" class="hero-mode">
@@ -198,15 +224,16 @@
       <img class="wordmark" src="https://cdn.prod.website-files.com/65e857b3837a4a53dd569554/65e8718a496a5a8bbdab1dec_tdm.svg" alt="Terre de Mistral">
     </a>
     <ul class="nav-links">
-      <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
-      <li><a href="restaurant.html">Restaurant</a></li>
-      <li><a href="bar-a-tapas.html">Bar à tapas</a></li>
-      <li><a href="oenotourisme.html">Activités</a></li>
-      <li><a href="evenements.html">Événements</a></li>
-      <li><a href="le-moulin.html" class="active">Moulin</a></li>
-    </ul>
-    <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
-    <button class="nav-hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="le-domaine-viticole.html">Le Domaine</a></li>
+    <li><a href="restaurant.html">Restaurant</a></li>
+    <li><a href="bar-a-tapas.html">Bar à Tapas</a></li>
+    <li><a href="oenotourisme.html">Œnotourisme</a></li>
+    <li><a href="evenements.html">Événements</a></li>
+    <li><a href="le-moulin.html" class="active">Le Moulin</a></li>
+  </ul>
+  <a href="contact-reservation.html" class="nav-reserve">Réserver</a>
+  <button class="nav-hamburger" onclick="openMobileNav()"><span></span><span></span><span></span></button>
   </nav>
 
   <section class="page-hero">
@@ -397,7 +424,18 @@
       </div>
       <div class="footer-bottom">
         <p class="footer-copy">&copy; 2024–2026 Domaine Terre de Mistral &middot; 2880 Route de Peynier, 13790 Rousset</p>
-        <div class="footer-links"><a href="index.html">Accueil</a><a href="contact-reservation.html">Contact</a><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a><a href="admin/index.html" style="opacity:0.3; font-size:10px;">Admin</a></div>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="le-domaine-viticole.html">Le Domaine</a>
+          <a href="restaurant.html">Restaurant</a>
+          <a href="bar-a-tapas.html">Bar à Tapas</a>
+          <a href="oenotourisme.html">Œnotourisme</a>
+          <a href="evenements.html">Événements</a>
+          <a href="le-moulin.html">Le Moulin</a>
+          <a href="contact-reservation.html">Réserver</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="politique-confidentialite.html">Confidentialité</a>
+        </div>
       </div>
     </div>
   </footer>
