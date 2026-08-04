@@ -89,9 +89,12 @@ Root causes addressed:
 - `scripts/mobile-overflow-audit.mjs` (new, dev tool)
 - `PROJECT_LOG.md`
 
-### Pending user approval
-- Git push to GitHub
-- Vercel deployment
+### Deployment (2026-06-30)
+- Commit: `81f7607` on `cursor-nav-polish`
+- Vercel project: `mistral` (`hazore-outlookcoms-projects/mistral`)
+- Production URL: https://mistral-ochre.vercel.app
+- Admin: https://mistral-ochre.vercel.app/admin/
+- Custom domain `mistral.leflow.fr` added in Vercel — **DNS pending** (see final report)
 
 ### Local preview
 ```bash
